@@ -28,6 +28,7 @@ A comprehensive UI package designed to streamline your Flutter app development p
   - [CRadioGroup](#cradiogroup)
 - [Views](#views)
   - [CScaffold](#cscaffold)
+  - [CBottomBar](#cbottombar)
   - [CTabs](#ctabs)
   - [CPopup and showCPopup](#cpopup-and-showcpopup)
   - [CModalBottomSheet and showCModalBottomSheet](#cmodalbottomsheet-and-showcmodalbottomsheet)
@@ -424,6 +425,42 @@ CScaffold(
 Read top inset from a descendant with `CScaffold.topPaddingOf(context)`, or use `CScaffoldState.topPadding` from a `GlobalKey<CScaffoldState>`.
 
 See the example app: `example/lib/pages/scaffold_page.dart` and `example/lib/pages/scaffold_preview_page.dart`.
+
+### CBottomBar
+
+Floating pill bottom navigation for the app shell. Two to five destinations. Light primary-tinted capsule (same tokens as `CTabs`), muted inactive items, primary chip + on-primary label when selected. The bar does not change routes: `onTap` reports the index and the parent keeps `currentIndex`. `CScaffold` overlays the bar on the body stack so the page gradient stays visible (no white strip).
+
+```dart
+CScaffold(
+  bottomBar: CBottomBar(
+    currentIndex: index,
+    onTap: (next) => setState(() => index = next),
+    // Optional — same Radius pattern as CButton / fields:
+    // radius: AppRadius.xxl,
+    // itemRadius: AppRadius.l,
+    items: const [
+      CBottomBarItem(icon: Icons.home_outlined, selectedIcon: Icons.home, label: 'Home'),
+      CBottomBarItem(icon: Icons.search, label: 'Cerca'),
+    ],
+  ),
+  bodyBuilder: (context, topPadding) {
+    return ListView(
+      padding: EdgeInsets.only(top: topPadding),
+      children: const [],
+    );
+  },
+)
+```
+
+| Parameter | Description |
+| --- | --- |
+| `items` | 2–5 destinations, left to right. |
+| `currentIndex` | Selected destination. |
+| `onTap` | Called with the tapped index. |
+| `radius` | Capsule corner radius ([AppRadius], default `AppRadius.xxl`). |
+| `itemRadius` | Selected chip corner radius (default `AppRadius.l`). |
+
+Labels use `CText.label` (theme font family / `labelSmall`). Pass the bar as `CScaffold.bottomBar` so the body is laid out above it. The capsule is inset from the screen edges; each destination is at least 56 px tall.
 
 ### CTabs
 

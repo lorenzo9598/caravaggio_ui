@@ -43,6 +43,7 @@ class CScaffold extends StatefulWidget {
     this.backgroundLayers = const [],
     this.scrollOverlayColor,
     this.onBackPressed,
+    this.bottomBar,
   });
 
   /// Main content below the overlay app bar.
@@ -128,6 +129,15 @@ class CScaffold extends StatefulWidget {
 
   /// Called when the default back button is pressed. Defaults to [Navigator.pop].
   final VoidCallback? onBackPressed;
+
+  /// Optional floating bar overlaid at the bottom of the body stack, typically
+  /// a [CBottomBar].
+  ///
+  /// Painted above the page gradient (not in [Scaffold.bottomNavigationBar]),
+  /// so no opaque strip appears behind the pill. Scrollables should keep their
+  /// own bottom padding so content is not hidden under the bar. The bar
+  /// handles its own safe area.
+  final Widget? bottomBar;
 
   @override
   State<CScaffold> createState() => CScaffoldState();
@@ -327,11 +337,15 @@ class CScaffoldState extends State<CScaffold> {
     return Scaffold(
       key: _scaffoldKey,
       drawer: widget.drawer,
+      // Match the light demo surface so any uncovered frame never flashes pure white.
+      backgroundColor: CColors.primary.shade50,
       body: Stack(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              gradient: widget.backgroundGradient ?? CGradient.primaryLightToSecondaryLight,
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: widget.backgroundGradient ?? CGradient.primaryLightToSecondaryLight,
+              ),
             ),
           ),
           ...widget.backgroundLayers,
@@ -382,8 +396,16 @@ class CScaffoldState extends State<CScaffold> {
               ),
             ],
           ),
+          if (widget.bottomBar != null)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: widget.bottomBar!,
+            ),
         ],
       ),
     );
   }
 }
+

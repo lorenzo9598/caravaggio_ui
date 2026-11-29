@@ -1,8 +1,16 @@
 import 'dart:ui';
 
+import 'package:caravaggio_ui/src/generics/fonts.dart';
 import 'package:caravaggio_ui/src/themes/theme.dart';
+import 'package:caravaggio_ui/src/utils/app_radius.dart';
 import 'package:caravaggio_ui/src/utils/app_spacing.dart';
 import 'package:flutter/material.dart';
+
+/// Default capsule radius for [CBottomBar].
+const Radius defaultBottomBarRadius = AppRadius.xxl;
+
+/// Default selected-destination chip radius for [CBottomBar].
+const Radius defaultBottomBarItemRadius = AppRadius.l;
 
 /// One destination in a [CBottomBar].
 class CBottomBarItem {
@@ -33,6 +41,7 @@ class CBottomBarItem {
 ///
 /// Visual model: inset capsule with frosted dark surface, muted inactive
 /// destinations, and a rounded chip on the selected one (theme colors).
+/// Labels use [CText.label] so font family/size follow [ThemeData].
 class CBottomBar extends StatelessWidget {
   /// Creates a bottom bar.
   const CBottomBar({
@@ -40,6 +49,8 @@ class CBottomBar extends StatelessWidget {
     required this.items,
     required this.currentIndex,
     required this.onTap,
+    this.radius = defaultBottomBarRadius,
+    this.itemRadius = defaultBottomBarItemRadius,
   })  : assert(
           items.length >= 2 && items.length <= 5,
           'CBottomBar accepts 2 to 5 items',
@@ -58,8 +69,13 @@ class CBottomBar extends StatelessWidget {
   /// Called with the index of the tapped destination.
   final ValueChanged<int> onTap;
 
-  static const double _barRadius = 36;
-  static const double _chipRadius = 18;
+  /// Corner radius of the floating capsule. Default: [defaultBottomBarRadius]
+  /// ([AppRadius.xxl]).
+  final Radius radius;
+
+  /// Corner radius of the selected destination chip. Default:
+  /// [defaultBottomBarItemRadius] ([AppRadius.l]).
+  final Radius itemRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +84,7 @@ class CBottomBar extends StatelessWidget {
       const Color(0xE6101413),
     );
     final borderColor = Colors.white.withValues(alpha: 0.14);
+    final barBorderRadius = BorderRadius.all(radius);
 
     return Material(
       type: MaterialType.transparency,
@@ -82,13 +99,13 @@ class CBottomBar extends StatelessWidget {
             AppSpacing.lg,
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(_barRadius),
+            borderRadius: barBorderRadius,
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: barFill,
-                  borderRadius: BorderRadius.circular(_barRadius),
+                  borderRadius: barBorderRadius,
                   border: Border.all(color: borderColor, width: 1),
                   boxShadow: [
                     BoxShadow(
@@ -110,7 +127,7 @@ class CBottomBar extends StatelessWidget {
                           child: _CBottomBarDestination(
                             item: items[index],
                             selected: index == currentIndex,
-                            chipRadius: _chipRadius,
+                            itemRadius: itemRadius,
                             onTap: () => onTap(index),
                           ),
                         ),
@@ -130,13 +147,13 @@ class _CBottomBarDestination extends StatelessWidget {
   const _CBottomBarDestination({
     required this.item,
     required this.selected,
-    required this.chipRadius,
+    required this.itemRadius,
     required this.onTap,
   });
 
   final CBottomBarItem item;
   final bool selected;
-  final double chipRadius;
+  final Radius itemRadius;
   final VoidCallback onTap;
 
   @override
@@ -151,13 +168,15 @@ class _CBottomBarDestination extends StatelessWidget {
             const Color(0xCC0A1614),
           )
         : Colors.transparent;
+    final chipBorderRadius = BorderRadius.all(itemRadius);
+
     return Semantics(
       button: true,
       selected: selected,
       label: item.label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(chipRadius),
+        borderRadius: chipBorderRadius,
         splashColor: selectedFg.withValues(alpha: 0.12),
         highlightColor: selectedFg.withValues(alpha: 0.06),
         child: ConstrainedBox(
@@ -172,7 +191,7 @@ class _CBottomBarDestination extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: chipColor,
-              borderRadius: BorderRadius.circular(chipRadius),
+              borderRadius: chipBorderRadius,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -184,15 +203,16 @@ class _CBottomBarDestination extends StatelessWidget {
                   size: 22,
                 ),
                 const SizedBox(height: AppSpacing.xxs),
-                Text(
+                CText.label(
                   item.label,
+                  size: TextSize.small,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 11,
-                    height: 1.15,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     color: color,
+                    fontWeight:
+                        selected ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),
               ],

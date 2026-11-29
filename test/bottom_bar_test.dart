@@ -7,6 +7,7 @@ void main() {
     CaravaggioUI.initialize(
       primaryColor: const Color(0xFF406565),
       secondaryColor: const Color(0xFFC4A35A),
+      fontFamily: 'Roboto',
     );
   });
 
@@ -15,6 +16,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: CUI.themeData,
         home: Scaffold(
           body: StatefulBuilder(
             builder: (context, setState) {
@@ -38,5 +40,33 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(selected, 2);
+  });
+
+  testWidgets('custom radius is applied to the capsule', (tester) async {
+    const customRadius = AppRadius.m;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: CUI.themeData,
+        home: Scaffold(
+          body: CBottomBar(
+            currentIndex: 0,
+            onTap: (_) {},
+            radius: customRadius,
+            itemRadius: AppRadius.s,
+            items: const [
+              CBottomBarItem(icon: Icons.home_outlined, label: 'Home'),
+              CBottomBarItem(icon: Icons.search, label: 'Cerca'),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final clip = tester.widget<ClipRRect>(find.byType(ClipRRect).first);
+    expect(clip.borderRadius, const BorderRadius.all(customRadius));
+
+    final label = tester.widget<Text>(find.text('Home'));
+    expect(label.style?.fontFamily, 'Roboto');
   });
 }

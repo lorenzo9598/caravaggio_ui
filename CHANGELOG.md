@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- **CBottomBar** / **CBottomBarItem**: floating pill bottom navigation for the app shell (2–5 destinations, frosted capsule + selected chip). Pass it to **CScaffold** `bottomBar` (the example `CustomScaffold` forwards the same parameter). The package is not published with this change.
+- **CBottomBar** / **CBottomBarItem**: floating pill bottom navigation for the app shell (2–5 destinations, frosted capsule + selected chip). Optional `radius` / `itemRadius` ([AppRadius], same pattern as **CButton**). Labels via **CText.label** (theme font family). Pass it to **CScaffold** `bottomBar` (the example `CustomScaffold` forwards the same parameter). The package is not published with this change.
 
 ## [1.1.1] - 2026-11-03
 

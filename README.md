@@ -435,6 +435,9 @@ CScaffold(
   bottomBar: CBottomBar(
     currentIndex: index,
     onTap: (next) => setState(() => index = next),
+    // Optional — same Radius pattern as CButton / fields:
+    // radius: AppRadius.xxl,
+    // itemRadius: AppRadius.l,
     items: const [
       CBottomBarItem(icon: Icons.home_outlined, selectedIcon: Icons.home, label: 'Home'),
       CBottomBarItem(icon: Icons.search, label: 'Cerca'),
@@ -454,8 +457,10 @@ CScaffold(
 | `items` | 2–5 destinations, left to right. |
 | `currentIndex` | Selected destination. |
 | `onTap` | Called with the tapped index. |
+| `radius` | Capsule corner radius ([AppRadius], default `AppRadius.xxl`). |
+| `itemRadius` | Selected chip corner radius (default `AppRadius.l`). |
 
-Pass the bar as `CScaffold.bottomBar` so the body is laid out above it. The capsule is inset from the screen edges; each destination is at least 56 px tall.
+Labels use `CText.label` (theme font family / `labelSmall`). Pass the bar as `CScaffold.bottomBar` so the body is laid out above it. The capsule is inset from the screen edges; each destination is at least 56 px tall.
 
 ### CTabs
 

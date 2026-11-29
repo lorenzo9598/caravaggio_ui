@@ -428,7 +428,7 @@ See the example app: `example/lib/pages/scaffold_page.dart` and `example/lib/pag
 
 ### CBottomBar
 
-Floating pill bottom navigation for the app shell. Two to five destinations. Light primary-tinted capsule (same tokens as `CTabs`), muted inactive items, primary chip + on-primary label when selected. The bar does not change routes: `onTap` reports the index and the parent keeps `currentIndex`. `CScaffold` extends the body behind the bar so the page gradient stays visible (no white strip).
+Floating pill bottom navigation for the app shell. Two to five destinations. Light primary-tinted capsule (same tokens as `CTabs`), muted inactive items, primary chip + on-primary label when selected. The bar does not change routes: `onTap` reports the index and the parent keeps `currentIndex`. `CScaffold` overlays the bar on the body stack so the page gradient stays visible (no white strip).
 
 ```dart
 CScaffold(

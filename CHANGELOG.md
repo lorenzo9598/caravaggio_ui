@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- **CBottomBar** / **CBottomBarItem**: floating pill bottom navigation for the app shell (2–5 destinations). Light primary-tinted capsule + selected primary chip (same tokens as **CTabs**). Optional `radius` / `itemRadius` ([AppRadius], same pattern as **CButton**). Labels via **CText.label**. **CScaffold** uses `extendBody` + transparent bottom slot so the page gradient shows behind the pill (no opaque strip). Pass it to **CScaffold** `bottomBar` (the example `CustomScaffold` forwards the same parameter). The package is not published with this change.
+- **CBottomBar** / **CBottomBarItem**: floating pill bottom navigation for the app shell (2–5 destinations). Light primary-tinted capsule + selected primary chip (same tokens as **CTabs**). Optional `radius` / `itemRadius` ([AppRadius], same pattern as **CButton**). Labels via **CText.label**. **CScaffold** overlays `bottomBar` on the body stack (not `Scaffold.bottomNavigationBar`) so the page gradient shows behind the pill with no opaque strip. Pass it to **CScaffold** `bottomBar` (the example `CustomScaffold` forwards the same parameter). The package is not published with this change.
 
 ## [1.1.1] - 2026-11-03
 

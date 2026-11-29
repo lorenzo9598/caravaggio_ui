@@ -428,7 +428,7 @@ See the example app: `example/lib/pages/scaffold_page.dart` and `example/lib/pag
 
 ### CBottomBar
 
-Bottom navigation for the app shell. Two to five destinations. The bar does not change routes: `onTap` reports the index and the parent keeps `currentIndex`.
+Floating pill bottom navigation for the app shell. Two to five destinations. Frosted dark capsule, muted inactive items, rounded chip on the selected one (theme colors). The bar does not change routes: `onTap` reports the index and the parent keeps `currentIndex`.
 
 ```dart
 CScaffold(
@@ -455,7 +455,7 @@ CScaffold(
 | `currentIndex` | Selected destination. |
 | `onTap` | Called with the tapped index. |
 
-Pass the bar as `CScaffold.bottomBar` so the body is laid out above it. Each destination is at least 48 px tall.
+Pass the bar as `CScaffold.bottomBar` so the body is laid out above it. The capsule is inset from the screen edges; each destination is at least 56 px tall.
 
 ### CTabs
 

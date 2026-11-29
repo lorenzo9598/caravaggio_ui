@@ -130,10 +130,12 @@ class CScaffold extends StatefulWidget {
   /// Called when the default back button is pressed. Defaults to [Navigator.pop].
   final VoidCallback? onBackPressed;
 
-  /// Optional bar pinned to the bottom of the scaffold, typically a CBottomBar.
+  /// Optional bar pinned to the bottom of the scaffold, typically a [CBottomBar].
   ///
-  /// The scaffold lays the body out above this bar, so scroll content is not
-  /// covered. The bar is responsible for its own bottom safe area.
+  /// When set, [Scaffold.extendBody] is enabled and the bottom slot stays
+  /// transparent so the page gradient continues behind a floating bar (no
+  /// opaque strip). Scrollables should keep their own bottom padding so
+  /// content is not hidden under the bar. The bar handles its own safe area.
   final Widget? bottomBar;
 
   @override
@@ -331,10 +333,30 @@ class CScaffoldState extends State<CScaffold> {
   Widget build(BuildContext context) {
     final scrollOverlayColor = widget.scrollOverlayColor ?? CColors.secondaryColorLight;
 
+    // extendBody + transparent bottom slot: the page gradient continues behind a
+    // floating [CBottomBar] instead of leaving an opaque strip under the pill.
+    final hasBottomBar = widget.bottomBar != null;
+
     return Scaffold(
       key: _scaffoldKey,
       drawer: widget.drawer,
-      bottomNavigationBar: widget.bottomBar,
+      extendBody: hasBottomBar,
+      backgroundColor: Colors.transparent,
+      bottomNavigationBar: hasBottomBar
+          ? Theme(
+              data: Theme.of(context).copyWith(
+                bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+                  backgroundColor: Colors.transparent,
+                  elevation: 0,
+                ),
+              ),
+              child: Material(
+                type: MaterialType.transparency,
+                elevation: 0,
+                child: widget.bottomBar,
+              ),
+            )
+          : null,
       body: Stack(
         children: [
           Container(

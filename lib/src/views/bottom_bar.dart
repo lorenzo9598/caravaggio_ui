@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:caravaggio_ui/src/generics/fonts.dart';
 import 'package:caravaggio_ui/src/themes/theme.dart';
 import 'package:caravaggio_ui/src/utils/app_radius.dart';
@@ -39,8 +37,8 @@ class CBottomBarItem {
 /// change routes by itself: [onTap] reports the tapped index and the parent
 /// owns [currentIndex].
 ///
-/// Visual model: inset capsule with frosted dark surface, muted inactive
-/// destinations, and a rounded chip on the selected one (theme colors).
+/// Visual model (same tokens as [CTabs]): light primary-tinted capsule, muted
+/// inactive destinations, primary chip + on-primary foreground when selected.
 /// Labels use [CText.label] so font family/size follow [ThemeData].
 class CBottomBar extends StatelessWidget {
   /// Creates a bottom bar.
@@ -79,11 +77,9 @@ class CBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final barFill = Color.alphaBlend(
-      CColors.primaryColor.withValues(alpha: 0.28),
-      const Color(0xE6101413),
-    );
-    final borderColor = Colors.white.withValues(alpha: 0.14);
+    final theme = Theme.of(context);
+    final mutedForeground = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.65) ??
+        Colors.grey;
     final barBorderRadius = BorderRadius.all(radius);
 
     return Material(
@@ -98,42 +94,40 @@ class CBottomBar extends StatelessWidget {
             AppSpacing.xl,
             AppSpacing.lg,
           ),
-          child: ClipRRect(
-            borderRadius: barBorderRadius,
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: barFill,
-                  borderRadius: barBorderRadius,
-                  border: Border.all(color: borderColor, width: 1),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.28),
-                      blurRadius: 24,
-                      offset: const Offset(0, 10),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: CColors.primaryColor.withValues(alpha: 0.08),
+              borderRadius: barBorderRadius,
+              border: Border.all(
+                color: CColors.primaryColor.withValues(alpha: 0.14),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: CColors.primaryColor.withValues(alpha: 0.12),
+                  blurRadius: 18,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: AppSpacing.sm,
+              ),
+              child: Row(
+                children: [
+                  for (var index = 0; index < items.length; index++)
+                    Expanded(
+                      child: _CBottomBarDestination(
+                        item: items[index],
+                        selected: index == currentIndex,
+                        itemRadius: itemRadius,
+                        selectedFg: CColors.onPrimaryColor,
+                        unselectedFg: mutedForeground,
+                        onTap: () => onTap(index),
+                      ),
                     ),
-                  ],
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.sm,
-                    vertical: AppSpacing.sm,
-                  ),
-                  child: Row(
-                    children: [
-                      for (var index = 0; index < items.length; index++)
-                        Expanded(
-                          child: _CBottomBarDestination(
-                            item: items[index],
-                            selected: index == currentIndex,
-                            itemRadius: itemRadius,
-                            onTap: () => onTap(index),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                ],
               ),
             ),
           ),
@@ -148,26 +142,23 @@ class _CBottomBarDestination extends StatelessWidget {
     required this.item,
     required this.selected,
     required this.itemRadius,
+    required this.selectedFg,
+    required this.unselectedFg,
     required this.onTap,
   });
 
   final CBottomBarItem item;
   final bool selected;
   final Radius itemRadius;
+  final Color selectedFg;
+  final Color unselectedFg;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    // Bright accent on a muted dark chip (same structure as floating app shells).
-    final selectedFg = CColors.primaryColor;
-    final unselectedFg = Colors.white.withValues(alpha: 0.55);
     final color = selected ? selectedFg : unselectedFg;
-    final chipColor = selected
-        ? Color.alphaBlend(
-            CColors.primaryColor.withValues(alpha: 0.22),
-            const Color(0xCC0A1614),
-          )
-        : Colors.transparent;
+    final chipColor =
+        selected ? CColors.primaryColor : Colors.transparent;
     final chipBorderRadius = BorderRadius.all(itemRadius);
 
     return Semantics(
@@ -177,8 +168,8 @@ class _CBottomBarDestination extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: chipBorderRadius,
-        splashColor: selectedFg.withValues(alpha: 0.12),
-        highlightColor: selectedFg.withValues(alpha: 0.06),
+        splashColor: CColors.primaryColor.withValues(alpha: 0.12),
+        highlightColor: CColors.primaryColor.withValues(alpha: 0.06),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 56),
           child: AnimatedContainer(

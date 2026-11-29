@@ -63,8 +63,15 @@ void main() {
       ),
     );
 
-    final clip = tester.widget<ClipRRect>(find.byType(ClipRRect).first);
-    expect(clip.borderRadius, const BorderRadius.all(customRadius));
+    final decorated = tester.widgetList<DecoratedBox>(find.byType(DecoratedBox)).firstWhere(
+      (box) {
+        final decoration = box.decoration;
+        return decoration is BoxDecoration &&
+            decoration.borderRadius == const BorderRadius.all(customRadius);
+      },
+    );
+    final decoration = decorated.decoration as BoxDecoration;
+    expect(decoration.borderRadius, const BorderRadius.all(customRadius));
 
     final label = tester.widget<Text>(find.text('Home'));
     expect(label.style?.fontFamily, 'Roboto');

@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -1032,7 +1033,7 @@ code {
   }
 
   .hero-preview {
-    order: -1;
+    order: 1;
   }
 
   .phone-frame {
@@ -1060,23 +1061,24 @@ code {
   .nav-links.open {
     display: flex;
     flex-direction: column;
-    position: absolute;
-    top: var(--header-h);
-    left: 0;
-    right: 0;
-    padding: 1rem 1.5rem 1.25rem;
-    background: rgba(250, 248, 252, 0.98);
-    border-bottom: 1px solid var(--border);
+    position: static;
+    width: 100%;
+    padding: 0.35rem 0 0.25rem;
+    background: var(--bg);
     gap: 1rem;
     margin-left: 0;
   }
 
   .nav-actions.open {
     display: flex;
-    position: absolute;
-    top: calc(var(--header-h) + 180px);
-    left: 1.5rem;
-    right: 1.5rem;
+    position: static;
+    width: 100%;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 0.35rem 0 0.85rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
 
   .site-header .nav {

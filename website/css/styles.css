@@ -284,7 +284,7 @@ code {
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   align-items: center;
-  padding: 4rem 0 5rem;
+  padding: 3.5rem 0 2.5rem;
 }
 
 .hero-badge {
@@ -370,24 +370,6 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-}
-
-.hero-stats strong {
-  display: block;
-  color: var(--primary-dark);
-  font-size: 1.05rem;
 }
 
 /* Phone preview mock */
@@ -715,6 +697,10 @@ code {
   padding: 5rem 0;
 }
 
+#getting-started {
+  padding-top: 3.5rem;
+}
+
 .section-alt {
   background: var(--bg-alt);
   border-block: 1px solid var(--border);
@@ -814,9 +800,15 @@ code {
 }
 
 .component-group h3 {
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
   font-size: 1rem;
   color: var(--primary-dark);
+}
+
+.component-group:not(.component-highlight) p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
 .component-group ul {

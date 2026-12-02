@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CaravaggioUI — A comprehensive Flutter UI package with beautifully crafted components, design tokens, and runtime theming.">
+  <meta name="description" content="CaravaggioUI is a Flutter package you start by installing, setting two colors, and using theme-aware components.">
   <meta name="theme-color" content="#662D8C">
   <link rel="canonical" href="https://caravaggioui.com/">
   <title>CaravaggioUI — Flutter UI Components</title>
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/lorenzo9598/caravaggio_ui/refs/heads/main/assets-for-api-docs/logo.png">
-  <link rel="stylesheet" href="css/styles.css?v=phone-demo-3">
+  <link rel="stylesheet" href="css/styles.css?v=fast-start-1">
 </head>
 <body>
   <div class="page-bg" aria-hidden="true">
@@ -32,9 +32,9 @@
         <span></span>
       </button>
       <ul class="nav-links" id="nav-menu">
+        <li><a href="#getting-started">Get started</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#components">Components</a></li>
-        <li><a href="#getting-started">Get started</a></li>
         <li><a href="/demo/">Live demo</a></li>
         <li><a href="https://pub.dev/documentation/caravaggio_ui/latest/" target="_blank" rel="noopener">API docs</a></li>
       </ul>
@@ -52,12 +52,8 @@
     <section class="hero container">
       <div class="hero-content reveal">
         <p class="hero-badge">Flutter UI package · v1.1.1</p>
-        <h1>Build stunning Flutter apps with a cohesive design system</h1>
-        <p class="hero-lead">
-          CaravaggioUI streamlines your UI workflow with theme-aware components,
-          design tokens, and runtime color customization — so you ship polished
-          interfaces faster.
-        </p>
+        <h1>Theme-aware Flutter components</h1>
+        <p class="hero-lead">Install the package, set two colors, and start building.</p>
         <div class="install-box">
           <code id="install-cmd">flutter pub add caravaggio_ui</code>
           <button class="copy-btn" type="button" data-copy="#install-cmd" aria-label="Copy install command">
@@ -69,12 +65,6 @@
           <a class="btn btn-primary" href="#getting-started">Get started</a>
           <a class="btn btn-outline" href="/demo/">Try live demo</a>
         </div>
-        <ul class="hero-stats">
-          <li><strong>30+</strong> components</li>
-          <li><strong>Flutter</strong> ≥ 3.22</li>
-          <li><strong>Dart</strong> ≥ 3.0</li>
-          <li><strong>All</strong> platforms</li>
-        </ul>
       </div>
 
       <div class="hero-preview reveal" aria-hidden="true">
@@ -173,6 +163,95 @@
       </div>
     </section>
 
+    <section class="section section-alt" id="getting-started">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">Get started</p>
+          <h2>Up and running in four steps</h2>
+          <p class="section-desc">Install the package, initialize two colors, configure MaterialApp, then use a component.</p>
+        </div>
+
+        <div class="code-steps">
+        <div class="code-step reveal">
+          <span class="step-num">1</span>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Install</span>
+              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-install" aria-label="Copy install command">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <pre><code id="code-install">flutter pub add caravaggio_ui</code></pre>
+          </div>
+        </div>
+
+        <div class="code-step reveal">
+          <span class="step-num">2</span>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Initialize in main.dart</span>
+              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-init" aria-label="Copy initialization code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <pre><code id="code-init">import 'package:caravaggio_ui/caravaggio_ui.dart';
+import 'package:flutter/material.dart';
+
+void main() {
+  CaravaggioUI.initialize(
+    primaryColor: const Color(0xFF662D8C),
+    secondaryColor: const Color(0xFFED1E79),
+  );
+  runApp(const MainApp());
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="code-step reveal">
+          <span class="step-num">3</span>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Configure MaterialApp</span>
+              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-app" aria-label="Copy MaterialApp code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <pre><code id="code-app">MaterialApp(
+  theme: CUI.themeData,
+  builder: (context, child) =>
+      CToast(child: child ?? const SizedBox.shrink()),
+  home: const HomeScreen(),
+);</code></pre>
+          </div>
+        </div>
+
+        <div class="code-step reveal">
+          <span class="step-num">4</span>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Use components</span>
+              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-use" aria-label="Copy usage example">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <pre><code id="code-use">CButton.elevated(
+  gradient: CGradient.primaryToSecondary,
+  onPressed: () {},
+  child: CText.label('Press me'),
+);
+
+CColorsBuilder(
+  builder: (context) => CScaffold(
+    title: CText.title('Hello'),
+    body: CText.body('Welcome to CaravaggioUI'),
+  ),
+);</code></pre>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section container" id="features">
       <div class="section-header reveal">
         <p class="section-label">Why CaravaggioUI</p>
@@ -236,148 +315,28 @@
         <div class="components-grid">
           <div class="component-group reveal">
             <h3>Generics</h3>
-            <ul>
-              <li><code>CText</code></li>
-              <li><code>CGradient</code></li>
-            </ul>
+            <p>Text styles and gradients that follow the active theme.</p>
           </div>
           <div class="component-group reveal">
             <h3>Form</h3>
-            <ul>
-              <li><code>CButton</code></li>
-              <li><code>CTextField</code></li>
-              <li><code>CAutocomplete</code></li>
-              <li><code>CDropdown</code></li>
-              <li><code>CDatePicker</code></li>
-              <li><code>CTimePicker</code></li>
-              <li><code>CCheckbox</code></li>
-              <li><code>CRadioGroup</code></li>
-            </ul>
+            <p>Buttons, fields, pickers, and choice controls in shared styles.</p>
           </div>
           <div class="component-group reveal">
             <h3>Views</h3>
-            <ul>
-              <li><code>CScaffold</code></li>
-              <li><code>CTabs</code></li>
-              <li><code>CPopup</code></li>
-              <li><code>CModalBottomSheet</code></li>
-              <li><code>CToast</code></li>
-              <li><code>CWrapper</code></li>
-              <li><code>CIconBadge</code></li>
-              <li><code>CCarousel</code></li>
-              <li><code>CTagChip</code></li>
-              <li><code>CTile</code></li>
-            </ul>
+            <p>Scaffolds, tabs, and bottom navigation, plus overlays and lists.</p>
           </div>
           <div class="component-group reveal">
             <h3>Indicators &amp; data</h3>
-            <ul>
-              <li><code>CTable</code></li>
-              <li><code>CCircularIndicator</code></li>
-              <li><code>CCircularProgressIndicator</code></li>
-              <li><code>CLinearProgressIndicator</code></li>
-              <li><code>CLoader</code></li>
-            </ul>
+            <p>Tables, progress, and loaders for status and data.</p>
           </div>
           <div class="component-group reveal">
             <h3>Design tokens</h3>
-            <ul>
-              <li><code>AppRadius</code></li>
-              <li><code>AppSpacing</code></li>
-              <li><code>AppShadow</code></li>
-              <li><code>AppColors</code></li>
-              <li><code>CColors</code></li>
-            </ul>
+            <p>Spacing, radius, shadows, and semantic colors used across the UI.</p>
           </div>
           <div class="component-group component-highlight reveal">
             <h3>Example app</h3>
             <p>Interactive demos for every component — colors, forms, scaffolds, dialogs, carousels, and more.</p>
             <a class="btn btn-outline btn-sm" href="/demo/">Open live demo</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container" id="getting-started">
-      <div class="section-header reveal">
-        <p class="section-label">Get started</p>
-        <h2>Up and running in minutes</h2>
-        <p class="section-desc">Add the package, initialize the theme, wrap your app with <code>CToast</code>, and start building.</p>
-      </div>
-
-      <div class="code-steps">
-        <div class="code-step reveal">
-          <span class="step-num">1</span>
-          <div class="code-block">
-            <div class="code-block-header">
-              <span>Install</span>
-              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-install" aria-label="Copy install command">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-            <pre><code id="code-install">flutter pub add caravaggio_ui</code></pre>
-          </div>
-        </div>
-
-        <div class="code-step reveal">
-          <span class="step-num">2</span>
-          <div class="code-block">
-            <div class="code-block-header">
-              <span>Initialize in main.dart</span>
-              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-init" aria-label="Copy initialization code">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-            <pre><code id="code-init">void main() {
-  CaravaggioUI.initialize(
-    primaryColor: const Color(0xFF662D8C),
-    secondaryColor: const Color(0xFFED1E79),
-  );
-
-  runApp(const MainApp());
-}</code></pre>
-          </div>
-        </div>
-
-        <div class="code-step reveal">
-          <span class="step-num">3</span>
-          <div class="code-block">
-            <div class="code-block-header">
-              <span>Configure MaterialApp</span>
-              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-app" aria-label="Copy MaterialApp code">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-            <pre><code id="code-app">MaterialApp(
-  theme: CUI.themeData,
-  builder: (context, child) =>
-      CToast(child: child ?? const SizedBox.shrink()),
-  home: const HomeScreen(),
-);</code></pre>
-          </div>
-        </div>
-
-        <div class="code-step reveal">
-          <span class="step-num">4</span>
-          <div class="code-block">
-            <div class="code-block-header">
-              <span>Use components</span>
-              <button class="copy-btn copy-btn-dark" type="button" data-copy="#code-use" aria-label="Copy usage example">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-            </div>
-            <pre><code id="code-use">CButton.elevated(
-  gradient: CGradient.primaryToSecondary,
-  onPressed: () {},
-  child: CText.label('Press me'),
-);
-
-CColorsBuilder(
-  builder: (context) => CScaffold(
-    title: CText.title('Hello'),
-    body: CText.body('Welcome to CaravaggioUI'),
-  ),
-);</code></pre>
           </div>
         </div>
       </div>

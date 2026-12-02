@@ -18,19 +18,19 @@ class _BottomBarPreviewPageState extends State<BottomBarPreviewPage> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
-      title: demoScaffoldTitle('Bottom bar'),
+      title: demoScaffoldTitle('Bottom navigation'),
       showAppDrawer: false,
-      bottomBar: CBottomBar(
+      bottomBar: CBottomNavigationBar(
         currentIndex: _index,
         onTap: (index) => setState(() => _index = index),
         items: const [
-          CBottomBarItem(
+          CBottomNavigationBarItem(
             icon: Icons.home_outlined,
             selectedIcon: Icons.home,
             label: 'Home',
           ),
-          CBottomBarItem(icon: Icons.search, label: 'Cerca'),
-          CBottomBarItem(
+          CBottomNavigationBarItem(icon: Icons.search, label: 'Cerca'),
+          CBottomNavigationBarItem(
             icon: Icons.person_outline,
             selectedIcon: Icons.person,
             label: 'Profilo',

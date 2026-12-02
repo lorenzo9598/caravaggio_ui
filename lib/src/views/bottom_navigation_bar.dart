@@ -4,16 +4,16 @@ import 'package:caravaggio_ui/src/utils/app_radius.dart';
 import 'package:caravaggio_ui/src/utils/app_spacing.dart';
 import 'package:flutter/material.dart';
 
-/// Default capsule radius for [CBottomBar].
+/// Default capsule radius for [CBottomNavigationBar].
 const Radius defaultBottomBarRadius = AppRadius.xxl;
 
-/// Default selected-destination chip radius for [CBottomBar].
+/// Default selected-destination chip radius for [CBottomNavigationBar].
 const Radius defaultBottomBarItemRadius = AppRadius.l;
 
-/// One destination in a [CBottomBar].
-class CBottomBarItem {
-  /// Creates a bottom-bar destination.
-  const CBottomBarItem({
+/// One destination in a [CBottomNavigationBar].
+class CBottomNavigationBarItem {
+  /// Creates a bottom-navigation destination.
+  const CBottomNavigationBarItem({
     required this.icon,
     required this.label,
     this.selectedIcon,
@@ -40,9 +40,9 @@ class CBottomBarItem {
 /// Visual model (same tokens as [CTabs]): light primary-tinted capsule, muted
 /// inactive destinations, primary chip + on-primary foreground when selected.
 /// Labels use [CText.label] so font family/size follow [ThemeData].
-class CBottomBar extends StatelessWidget {
-  /// Creates a bottom bar.
-  const CBottomBar({
+class CBottomNavigationBar extends StatelessWidget {
+  /// Creates a bottom navigation bar.
+  const CBottomNavigationBar({
     super.key,
     required this.items,
     required this.currentIndex,
@@ -51,7 +51,7 @@ class CBottomBar extends StatelessWidget {
     this.itemRadius = defaultBottomBarItemRadius,
   })  : assert(
           items.length >= 2 && items.length <= 5,
-          'CBottomBar accepts 2 to 5 items',
+          'CBottomNavigationBar accepts 2 to 5 items',
         ),
         assert(
           currentIndex >= 0 && currentIndex < items.length,
@@ -59,7 +59,7 @@ class CBottomBar extends StatelessWidget {
         );
 
   /// Destinations, from left to right.
-  final List<CBottomBarItem> items;
+  final List<CBottomNavigationBarItem> items;
 
   /// Index of the selected destination.
   final int currentIndex;
@@ -118,7 +118,7 @@ class CBottomBar extends StatelessWidget {
                 children: [
                   for (var index = 0; index < items.length; index++)
                     Expanded(
-                      child: _CBottomBarDestination(
+                      child: _CBottomNavigationBarDestination(
                         item: items[index],
                         selected: index == currentIndex,
                         itemRadius: itemRadius,
@@ -137,8 +137,8 @@ class CBottomBar extends StatelessWidget {
   }
 }
 
-class _CBottomBarDestination extends StatelessWidget {
-  const _CBottomBarDestination({
+class _CBottomNavigationBarDestination extends StatelessWidget {
+  const _CBottomNavigationBarDestination({
     required this.item,
     required this.selected,
     required this.itemRadius,
@@ -147,7 +147,7 @@ class _CBottomBarDestination extends StatelessWidget {
     required this.onTap,
   });
 
-  final CBottomBarItem item;
+  final CBottomNavigationBarItem item;
   final bool selected;
   final Radius itemRadius;
   final Color selectedFg;

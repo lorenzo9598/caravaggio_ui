@@ -1081,9 +1081,14 @@ code {
     border-bottom: 1px solid var(--border);
   }
 
+  .site-header:has(.nav-links.open) {
+    background: var(--bg);
+  }
+
   .site-header .nav {
     position: relative;
     flex-wrap: wrap;
+    row-gap: 0;
   }
 
   .features-grid,

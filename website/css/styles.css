@@ -1176,7 +1176,54 @@ code {
   min-height: 0;
 }
 
+.demo-fullscreen {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(250, 248, 252, 0.96);
+  color: var(--primary-dark);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(26, 18, 36, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.demo-fullscreen:hover {
+  color: var(--primary);
+  border-color: var(--primary-light);
+}
+
+.demo-fullscreen:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+.demo-fullscreen[aria-pressed="true"] {
+  background: var(--gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+.demo-page.is-fullscreen .demo-header {
+  display: none;
+}
+
+.demo-page.is-fullscreen .demo-frame {
+  height: 100vh;
+  height: 100dvh;
+}
+
 .demo-frame {
+  display: block;
+  position: relative;
+  z-index: 0;
   width: 100%;
   height: calc(100vh - 57px);
   height: calc(100dvh - 57px);

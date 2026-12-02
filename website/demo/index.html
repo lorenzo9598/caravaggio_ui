@@ -29,6 +29,7 @@
   </header>
 
   <div class="demo-stage">
+    <button type="button" class="demo-fullscreen" id="demo-fullscreen" aria-pressed="false">FullScreen</button>
     <div class="demo-loader" id="demo-loader" aria-live="polite">
       <div class="demo-loader-dots" aria-hidden="true">
         <span></span><span></span><span></span>
@@ -48,6 +49,24 @@
     (function () {
       var frame = document.getElementById('demo-frame');
       var loader = document.getElementById('demo-loader');
+      var toggle = document.getElementById('demo-fullscreen');
+      var page = document.body;
+
+      if (toggle && page) {
+        var narrow = window.matchMedia('(max-width: 767px)').matches;
+
+        function setFullscreen(on) {
+          page.classList.toggle('is-fullscreen', on);
+          toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+
+        setFullscreen(narrow);
+
+        toggle.addEventListener('click', function () {
+          setFullscreen(toggle.getAttribute('aria-pressed') !== 'true');
+        });
+      }
+
       if (!frame || !loader) return;
 
       frame.addEventListener('load', function () {

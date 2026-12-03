@@ -7,6 +7,10 @@ All notable changes to this project will be documented in this file.
 ### Added
 - **CBottomNavigationBar** / **CBottomNavigationBarItem**: floating pill bottom navigation for the app shell (2–5 destinations). Light primary-tinted capsule + selected primary chip (same tokens as **CTabs**). Optional `radius` / `itemRadius` ([AppRadius], same pattern as **CButton**). Labels via **CText.label**. **CScaffold** overlays `bottomBar` on the body stack (not `Scaffold.bottomNavigationBar`) so the page gradient shows behind the pill with no opaque strip. Pass it to **CScaffold** `bottomBar` (the example `CustomScaffold` forwards the same parameter). The unpublished name CBottomBar was renamed before publish.
 
+### Changed
+- **Fields**: one surface instead of a disabled field stacked under the real input. Text, cursor, and padding follow the field style, and a single-line field keeps a comfortable touch height.
+- **CDropdown**: validation message is visible (it was collapsed with `height: 0`).
+
 ## [1.1.1] - 2026-11-03
 
 ### Added

@@ -90,11 +90,11 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
               ],
             ),
             Section(
-              title: 'Bottom bar',
+              title: 'Bottom navigation',
               icon: Icons.border_bottom,
               items: [
                 (
-                  'CBottomBar',
+                  'CBottomNavigationBar',
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -106,7 +106,7 @@ class _ScaffoldPageState extends State<ScaffoldPage> {
                       const SizedBox(height: 8),
                       CButton.elevated(
                         onPressed: _openBottomBarPreview,
-                        child: CText.label('Open bottom bar'),
+                        child: CText.label('Open bottom navigation'),
                       ),
                     ],
                   ),

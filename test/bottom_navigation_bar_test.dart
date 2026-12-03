@@ -20,13 +20,13 @@ void main() {
         home: Scaffold(
           body: StatefulBuilder(
             builder: (context, setState) {
-              return CBottomBar(
+              return CBottomNavigationBar(
                 currentIndex: selected,
                 onTap: (index) => setState(() => selected = index),
                 items: const [
-                  CBottomBarItem(icon: Icons.home_outlined, label: 'Home'),
-                  CBottomBarItem(icon: Icons.search, label: 'Cerca'),
-                  CBottomBarItem(icon: Icons.person_outline, label: 'Profilo'),
+                  CBottomNavigationBarItem(icon: Icons.home_outlined, label: 'Home'),
+                  CBottomNavigationBarItem(icon: Icons.search, label: 'Cerca'),
+                  CBottomNavigationBarItem(icon: Icons.person_outline, label: 'Profilo'),
                 ],
               );
             },
@@ -49,14 +49,14 @@ void main() {
       MaterialApp(
         theme: CUI.themeData,
         home: Scaffold(
-          body: CBottomBar(
+          body: CBottomNavigationBar(
             currentIndex: 0,
             onTap: (_) {},
             radius: customRadius,
             itemRadius: AppRadius.s,
             items: const [
-              CBottomBarItem(icon: Icons.home_outlined, label: 'Home'),
-              CBottomBarItem(icon: Icons.search, label: 'Cerca'),
+              CBottomNavigationBarItem(icon: Icons.home_outlined, label: 'Home'),
+              CBottomNavigationBarItem(icon: Icons.search, label: 'Cerca'),
             ],
           ),
         ),

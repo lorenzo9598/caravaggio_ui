@@ -131,7 +131,7 @@ class CScaffold extends StatefulWidget {
   final VoidCallback? onBackPressed;
 
   /// Optional floating bar overlaid at the bottom of the body stack, typically
-  /// a [CBottomBar].
+  /// a [CBottomNavigationBar].
   ///
   /// Painted above the page gradient (not in [Scaffold.bottomNavigationBar]),
   /// so no opaque strip appears behind the pill. Scrollables should keep their

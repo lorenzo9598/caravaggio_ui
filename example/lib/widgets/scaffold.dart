@@ -79,7 +79,7 @@ class CustomScaffold extends StatefulWidget {
 
   final bool showBackgroundLayers;
 
-  /// Optional bar pinned to the bottom, typically a [CBottomBar].
+  /// Optional bar pinned to the bottom, typically a [CBottomNavigationBar].
   final Widget? bottomBar;
 
   /// Returns the top padding from the nearest [CustomScaffold] / [CScaffold].

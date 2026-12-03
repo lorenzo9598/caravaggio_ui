@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -284,7 +285,7 @@ code {
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
   align-items: center;
-  padding: 4rem 0 5rem;
+  padding: 3.5rem 0 2.5rem;
 }
 
 .hero-badge {
@@ -370,24 +371,6 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  color: var(--text-muted);
-  font-size: 0.92rem;
-}
-
-.hero-stats strong {
-  display: block;
-  color: var(--primary-dark);
-  font-size: 1.05rem;
 }
 
 /* Phone preview mock */
@@ -715,6 +698,10 @@ code {
   padding: 5rem 0;
 }
 
+#getting-started {
+  padding-top: 3.5rem;
+}
+
 .section-alt {
   background: var(--bg-alt);
   border-block: 1px solid var(--border);
@@ -814,9 +801,15 @@ code {
 }
 
 .component-group h3 {
-  margin: 0 0 1rem;
+  margin: 0 0 0.5rem;
   font-size: 1rem;
   color: var(--primary-dark);
+}
+
+.component-group:not(.component-highlight) p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
 .component-group ul {
@@ -1040,7 +1033,7 @@ code {
   }
 
   .hero-preview {
-    order: -1;
+    order: 1;
   }
 
   .phone-frame {
@@ -1068,28 +1061,34 @@ code {
   .nav-links.open {
     display: flex;
     flex-direction: column;
-    position: absolute;
-    top: var(--header-h);
-    left: 0;
-    right: 0;
-    padding: 1rem 1.5rem 1.25rem;
-    background: rgba(250, 248, 252, 0.98);
-    border-bottom: 1px solid var(--border);
+    position: static;
+    width: 100%;
+    padding: 0.35rem 0 0.25rem;
+    background: var(--bg);
     gap: 1rem;
     margin-left: 0;
   }
 
   .nav-actions.open {
     display: flex;
-    position: absolute;
-    top: calc(var(--header-h) + 180px);
-    left: 1.5rem;
-    right: 1.5rem;
+    position: static;
+    width: 100%;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 0.35rem 0 0.85rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header:has(.nav-links.open) {
+    background: var(--bg);
   }
 
   .site-header .nav {
     position: relative;
     flex-wrap: wrap;
+    row-gap: 0;
   }
 
   .features-grid,

@@ -39,7 +39,6 @@
     <iframe
       id="demo-frame"
       class="demo-frame"
-      src="./app/"
       title="CaravaggioUI interactive example app"
       allow="clipboard-read; clipboard-write"
     ></iframe>
@@ -51,28 +50,78 @@
       var loader = document.getElementById('demo-loader');
       var toggle = document.getElementById('demo-fullscreen');
       var page = document.body;
+      var phoneQuery = window.matchMedia('(max-width: 767px)');
+      var desktopFullscreen = false;
+      var frameOnMessage = 'caravaggio-demo-frame:1';
+      var frameOffMessage = 'caravaggio-demo-frame:0';
+      var readyMessage = 'caravaggio-demo-ready';
 
-      if (toggle && page) {
-        var narrow = window.matchMedia('(max-width: 767px)').matches;
+      function showFrame() {
+        return !phoneQuery.matches && !desktopFullscreen;
+      }
 
-        function setFullscreen(on) {
-          page.classList.toggle('is-fullscreen', on);
-          toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      function syncShell() {
+        var phone = phoneQuery.matches;
+        var fullscreen = phone || desktopFullscreen;
+        if (page) page.classList.toggle('is-fullscreen', fullscreen);
+        if (!toggle) return;
+        toggle.setAttribute('aria-pressed', fullscreen ? 'true' : 'false');
+        if (phone) {
+          toggle.hidden = true;
+          toggle.tabIndex = -1;
+        } else {
+          toggle.hidden = false;
+          toggle.tabIndex = 0;
         }
+      }
 
-        setFullscreen(narrow);
+      function postFrame() {
+        if (!frame || !frame.contentWindow) return;
+        frame.contentWindow.postMessage(
+          showFrame() ? frameOnMessage : frameOffMessage,
+          window.location.origin
+        );
+      }
 
+      syncShell();
+
+      if (toggle) {
         toggle.addEventListener('click', function () {
-          setFullscreen(toggle.getAttribute('aria-pressed') !== 'true');
+          if (phoneQuery.matches) return;
+          desktopFullscreen = !desktopFullscreen;
+          syncShell();
+          postFrame();
         });
       }
 
-      if (!frame || !loader) return;
+      function onPhoneChange() {
+        syncShell();
+        postFrame();
+      }
 
-      frame.addEventListener('load', function () {
-        loader.classList.add('hidden');
-        frame.classList.add('ready');
+      if (typeof phoneQuery.addEventListener === 'function') {
+        phoneQuery.addEventListener('change', onPhoneChange);
+      } else if (typeof phoneQuery.addListener === 'function') {
+        phoneQuery.addListener(onPhoneChange);
+      }
+
+      window.addEventListener('message', function (event) {
+        if (event.origin !== window.location.origin) return;
+        if (!frame || event.source !== frame.contentWindow) return;
+        if (event.data !== readyMessage) return;
+        postFrame();
       });
+
+      if (frame && loader) {
+        frame.addEventListener('load', function () {
+          loader.classList.add('hidden');
+          frame.classList.add('ready');
+        });
+      }
+
+      if (frame) {
+        frame.src = './app/?frame=' + (showFrame() ? '1' : '0');
+      }
     })();
   </script>
 </body>

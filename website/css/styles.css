@@ -1219,6 +1219,27 @@ code {
   height: 100dvh;
 }
 
+/* Phones already are the device: no frame, no FullScreen control, no header.
+   767px matches the demo script (the 720px header stack below stays). */
+@media (max-width: 767px) {
+  .demo-header {
+    display: none;
+  }
+
+  .demo-fullscreen {
+    display: none !important;
+  }
+
+  .demo-frame {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+.demo-fullscreen[hidden] {
+  display: none !important;
+}
+
 .demo-frame {
   display: block;
   position: relative;

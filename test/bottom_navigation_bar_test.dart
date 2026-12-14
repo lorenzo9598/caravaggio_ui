@@ -24,9 +24,15 @@ void main() {
                 currentIndex: selected,
                 onTap: (index) => setState(() => selected = index),
                 items: const [
-                  CBottomNavigationBarItem(icon: Icons.home_outlined, label: 'Home'),
+                  CBottomNavigationBarItem(
+                    icon: Icons.home_outlined,
+                    label: 'Home',
+                  ),
                   CBottomNavigationBarItem(icon: Icons.search, label: 'Cerca'),
-                  CBottomNavigationBarItem(icon: Icons.person_outline, label: 'Profilo'),
+                  CBottomNavigationBarItem(
+                    icon: Icons.person_outline,
+                    label: 'Profilo',
+                  ),
                 ],
               );
             },
@@ -55,7 +61,10 @@ void main() {
             radius: customRadius,
             itemRadius: AppRadius.s,
             items: const [
-              CBottomNavigationBarItem(icon: Icons.home_outlined, label: 'Home'),
+              CBottomNavigationBarItem(
+                icon: Icons.home_outlined,
+                label: 'Home',
+              ),
               CBottomNavigationBarItem(icon: Icons.search, label: 'Cerca'),
             ],
           ),
@@ -63,7 +72,8 @@ void main() {
       ),
     );
 
-    final decorated = tester.widgetList<DecoratedBox>(find.byType(DecoratedBox)).firstWhere(
+    final decorated =
+        tester.widgetList<DecoratedBox>(find.byType(DecoratedBox)).firstWhere(
       (box) {
         final decoration = box.decoration;
         return decoration is BoxDecoration &&

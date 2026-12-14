@@ -11,7 +11,8 @@ class CPopupHeader extends StatelessWidget {
     required this.icon,
     required this.title,
     this.subtitle,
-    this.borderRadius = const BorderRadius.vertical(top: AppRadius.defaultRadius),
+    this.borderRadius =
+        const BorderRadius.vertical(top: AppRadius.defaultRadius),
     this.backgroundColor,
     this.titleTextStyle,
     this.subtitleTextStyle,
@@ -64,10 +65,18 @@ class CPopupHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CText.title(title, size: TextSize.medium, style: titleTextStyle),
+                CText.title(
+                  title,
+                  size: TextSize.medium,
+                  style: titleTextStyle,
+                ),
                 if (subtitle != null) ...[
                   const SizedBox(height: titleSubtitleGap),
-                  CText.body(subtitle!, size: TextSize.small, style: subtitleTextStyle),
+                  CText.body(
+                    subtitle!,
+                    size: TextSize.small,
+                    style: subtitleTextStyle,
+                  ),
                 ],
               ],
             ),

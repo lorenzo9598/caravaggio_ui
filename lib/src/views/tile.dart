@@ -280,7 +280,11 @@ class CTile extends StatelessWidget {
       formatted,
       size: TextSize.small,
       style: TextStyle(
-        color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.7),
+        color: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.color
+            ?.withValues(alpha: 0.7),
       ),
     );
   }

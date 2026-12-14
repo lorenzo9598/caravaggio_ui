@@ -152,10 +152,13 @@ class FieldContent extends StatelessWidget {
     );
   }
 
-  BorderSide get _restingSide => style.bordered ? BorderSide(color: style.foregroundColor, width: 1) : BorderSide.none;
+  BorderSide get _restingSide => style.bordered
+      ? BorderSide(color: style.foregroundColor, width: 1)
+      : BorderSide.none;
 
   InputDecoration get inputDecoration {
-    final errorSide = BorderSide(color: Colors.red[900] ?? Colors.red, width: 2);
+    final errorSide =
+        BorderSide(color: Colors.red[900] ?? Colors.red, width: 2);
     return InputDecoration(
       prefixIcon: decoration.prefixIcon,
       suffixIcon: decoration.suffixIcon,
@@ -168,10 +171,15 @@ class FieldContent extends StatelessWidget {
       hintStyle: TextStyle(color: style.foregroundColor.withValues(alpha: .7)),
       border: _outline(_restingSide),
       enabledBorder: _outline(_restingSide),
-      focusedBorder: _outline(BorderSide(color: style.foregroundColor, width: 2)),
+      focusedBorder:
+          _outline(BorderSide(color: style.foregroundColor, width: 2)),
       errorBorder: _outline(errorSide),
       focusedErrorBorder: _outline(errorSide),
-      disabledBorder: _outline(style.bordered ? const BorderSide(color: Colors.grey, width: 2) : BorderSide.none),
+      disabledBorder: _outline(
+        style.bordered
+            ? const BorderSide(color: Colors.grey, width: 2)
+            : BorderSide.none,
+      ),
       errorStyle: TextStyle(
         color: Colors.red[900] ?? Colors.red,
         fontSize: 12,
@@ -237,7 +245,9 @@ class FieldContainer extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.all(decoration.radius),
-              gradient: style.filled && style.backgroundColor == null ? style.gradient ?? CGradient.primaryToSecondary.opacity(0.3) : null,
+              gradient: style.filled && style.backgroundColor == null
+                  ? style.gradient ?? CGradient.primaryToSecondary.opacity(0.3)
+                  : null,
               color: style.filled ? style.backgroundColor : null,
             ),
             child: child,

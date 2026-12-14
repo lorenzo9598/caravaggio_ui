@@ -38,7 +38,14 @@ class CTable extends StatelessWidget {
                   (CTableCell title) => Expanded(
                     flex: title.flex,
                     child: Center(
-                      child: title.text != null ? Text(title.text!, textAlign: TextAlign.center, maxLines: 2, style: const TextStyle(color: Colors.white)) : title.child!,
+                      child: title.text != null
+                          ? Text(
+                              title.text!,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              style: const TextStyle(color: Colors.white),
+                            )
+                          : title.child!,
                     ),
                   ),
                 ),
@@ -54,7 +61,12 @@ class CTable extends StatelessWidget {
                     (value) => Expanded(
                       flex: value.flex,
                       child: Center(
-                        child: value.text != null ? Text(value.text!, style: const TextStyle(color: Colors.black)) : value.child!,
+                        child: value.text != null
+                            ? Text(
+                                value.text!,
+                                style: const TextStyle(color: Colors.black),
+                              )
+                            : value.child!,
                       ),
                     ),
                   ),
@@ -100,5 +112,8 @@ class CTableCell {
     this.child,
     this.text,
     this.flex = 1,
-  }) : assert(text != null || child != null, 'Either text or child must be provided.');
+  }) : assert(
+          text != null || child != null,
+          'Either text or child must be provided.',
+        );
 }

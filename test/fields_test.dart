@@ -18,7 +18,9 @@ void main() {
             autovalidateMode: AutovalidateMode.always,
             child: CTextField.bordered(
               decoration: const CFieldDecoration(labelText: 'Nome'),
-              validator: (value) => (value == null || value.isEmpty) ? 'Il nome è obbligatorio' : null,
+              validator: (value) => (value == null || value.isEmpty)
+                  ? 'Il nome è obbligatorio'
+                  : null,
             ),
           ),
         ),

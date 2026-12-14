@@ -148,7 +148,8 @@ class CScaffoldState extends State<CScaffold> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   ScrollController? _primaryScrollController;
-  ScrollController get _effectiveScrollController => widget.scrollController ?? _primaryScrollController!;
+  ScrollController get _effectiveScrollController =>
+      widget.scrollController ?? _primaryScrollController!;
 
   late double _actionBarHeight = 88.0;
   double _lastScrollOffset = 0;
@@ -162,7 +163,8 @@ class CScaffoldState extends State<CScaffold> {
     _scaffoldKey.currentState?.openDrawer();
   }
 
-  double get _effectiveTitleVisibility => widget.hideTitleOnScroll ? _titleVisibility : 1.0;
+  double get _effectiveTitleVisibility =>
+      widget.hideTitleOnScroll ? _titleVisibility : 1.0;
 
   void _updateTitleVisibility(double offset) {
     if (!widget.hideTitleOnScroll || widget.title == null) return;
@@ -178,9 +180,13 @@ class CScaffoldState extends State<CScaffold> {
     if (delta == 0) return;
 
     if (delta > 0) {
-      _titleVisibility = (_titleVisibility - delta / kCScaffoldTitleHideScrollRange).clamp(0.0, 1.0);
+      _titleVisibility =
+          (_titleVisibility - delta / kCScaffoldTitleHideScrollRange)
+              .clamp(0.0, 1.0);
     } else {
-      _titleVisibility = (_titleVisibility - delta / kCScaffoldTitleHideScrollRange).clamp(0.0, 1.0);
+      _titleVisibility =
+          (_titleVisibility - delta / kCScaffoldTitleHideScrollRange)
+              .clamp(0.0, 1.0);
     }
   }
 
@@ -193,7 +199,8 @@ class CScaffoldState extends State<CScaffold> {
 
   double get _scrollProgress {
     if (!_effectiveScrollController.hasClients) return 0;
-    return (_effectiveScrollController.offset / _kScrollFadeDistance).clamp(0.0, 1.0);
+    return (_effectiveScrollController.offset / _kScrollFadeDistance)
+        .clamp(0.0, 1.0);
   }
 
   Widget _buildTitle(BuildContext context) {
@@ -230,7 +237,8 @@ class CScaffoldState extends State<CScaffold> {
   }
 
   Widget _buildDefaultBackButton(BuildContext context) {
-    final scrolledBackgroundColor = widget.backButtonScrolledBackgroundColor ?? CColors.secondaryColor;
+    final scrolledBackgroundColor =
+        widget.backButtonScrolledBackgroundColor ?? CColors.secondaryColor;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -244,7 +252,9 @@ class CScaffoldState extends State<CScaffold> {
           ),
           _scrollProgress,
         ),
-        border: widget.backButtonBorder == null ? null : Border.fromBorderSide(widget.backButtonBorder!),
+        border: widget.backButtonBorder == null
+            ? null
+            : Border.fromBorderSide(widget.backButtonBorder!),
         borderRadius: BorderRadius.circular(100),
       ),
       child: IconButton.filled(
@@ -281,8 +291,13 @@ class CScaffoldState extends State<CScaffold> {
         if (leading != null) leading,
         if (leading != null) const SizedBox(width: 12),
         Expanded(child: title),
-        (widget.titleAlignment != Alignment.centerRight ? const SizedBox(width: 12) : const SizedBox(width: 0)),
-        trailing ?? (widget.titleAlignment != Alignment.centerRight ? const SizedBox(width: kCScaffoldLeadingWidth) : const SizedBox(width: 0)),
+        (widget.titleAlignment != Alignment.centerRight
+            ? const SizedBox(width: 12)
+            : const SizedBox(width: 0)),
+        trailing ??
+            (widget.titleAlignment != Alignment.centerRight
+                ? const SizedBox(width: kCScaffoldLeadingWidth)
+                : const SizedBox(width: 0)),
       ],
     );
   }
@@ -315,7 +330,8 @@ class CScaffoldState extends State<CScaffold> {
   void didUpdateWidget(covariant CScaffold oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.scrollController != widget.scrollController) {
-      (oldWidget.scrollController ?? _primaryScrollController)?.removeListener(_onScroll);
+      (oldWidget.scrollController ?? _primaryScrollController)
+          ?.removeListener(_onScroll);
       if (widget.scrollController == null && _primaryScrollController == null) {
         _primaryScrollController = ScrollController();
       }
@@ -332,7 +348,8 @@ class CScaffoldState extends State<CScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final scrollOverlayColor = widget.scrollOverlayColor ?? CColors.secondaryColorLight;
+    final scrollOverlayColor =
+        widget.scrollOverlayColor ?? CColors.secondaryColorLight;
 
     return Scaffold(
       key: _scaffoldKey,
@@ -344,7 +361,8 @@ class CScaffoldState extends State<CScaffold> {
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: widget.backgroundGradient ?? CGradient.primaryLightToSecondaryLight,
+                gradient: widget.backgroundGradient ??
+                    CGradient.primaryLightToSecondaryLight,
               ),
             ),
           ),
@@ -366,7 +384,8 @@ class CScaffoldState extends State<CScaffold> {
                           child: widget.body,
                         ),
                 ),
-                if (_effectiveScrollController.hasClients && _effectiveScrollController.offset > 0)
+                if (_effectiveScrollController.hasClients &&
+                    _effectiveScrollController.offset > 0)
                   Positioned(
                     top: 0,
                     left: 0,
@@ -379,7 +398,9 @@ class CScaffoldState extends State<CScaffold> {
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              scrollOverlayColor.withValues(alpha: _scrollProgress),
+                              scrollOverlayColor.withValues(
+                                alpha: _scrollProgress,
+                              ),
                               scrollOverlayColor.withValues(alpha: 0.0),
                             ],
                           ),
@@ -411,4 +432,3 @@ class CScaffoldState extends State<CScaffold> {
     );
   }
 }
-

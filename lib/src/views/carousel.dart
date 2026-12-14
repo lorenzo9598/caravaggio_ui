@@ -25,7 +25,10 @@ class CCarousel extends StatelessWidget {
     this.borderRadius = const BorderRadius.all(AppRadius.defaultRadius),
   })  : _overlay = overlay,
         assert(
-          (image != null ? 1 : 0) + (gradient != null ? 1 : 0) + (color != null ? 1 : 0) <= 1,
+          (image != null ? 1 : 0) +
+                  (gradient != null ? 1 : 0) +
+                  (color != null ? 1 : 0) <=
+              1,
           'At most one of image, gradient, or color can be provided.',
         );
 
@@ -149,8 +152,11 @@ class CCarousel extends StatelessWidget {
       gradient: gradient,
       color: color,
       title: CText.title(title, size: TextSize.medium),
-      subtitle: subtitle != null ? CText.body(subtitle, size: TextSize.small) : null,
-      description: description != null ? CText.body(description, size: TextSize.small) : null,
+      subtitle:
+          subtitle != null ? CText.body(subtitle, size: TextSize.small) : null,
+      description: description != null
+          ? CText.body(description, size: TextSize.small)
+          : null,
       bottom: bottom,
       tags: _buildSimpleTags(tags, overlay: false),
       onTap: onTap,
@@ -209,7 +215,10 @@ class CCarousel extends StatelessWidget {
     );
   }
 
-  static List<Widget> _buildSimpleTags(List<String> tags, {required bool overlay}) {
+  static List<Widget> _buildSimpleTags(
+    List<String> tags, {
+    required bool overlay,
+  }) {
     return tags
         .map(
           (tag) => CTagChip(
@@ -252,7 +261,8 @@ class CCarousel extends StatelessWidget {
   }
 
   Widget _buildStacked(BuildContext context) {
-    final contentBackground = backgroundColor ?? Theme.of(context).colorScheme.surface;
+    final contentBackground =
+        backgroundColor ?? Theme.of(context).colorScheme.surface;
 
     return Column(
       mainAxisSize: MainAxisSize.min,

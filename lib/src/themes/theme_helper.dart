@@ -28,7 +28,9 @@ class ThemeHelper {
   /// Returns the outlined button theme data with primary color border
   OutlinedButtonThemeData get outlinedButtonTheme {
     return OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(side: BorderSide(color: primaryMaterialColor, width: 1)),
+      style: OutlinedButton.styleFrom(
+        side: BorderSide(color: primaryMaterialColor, width: 1),
+      ),
     );
   }
 
@@ -37,9 +39,13 @@ class ThemeHelper {
     return ColorScheme(
       brightness: Brightness.light,
       primary: primaryMaterialColor,
-      onPrimary: primaryMaterialColor.computeLuminance() > 0.5 ? Colors.black : Colors.white,
+      onPrimary: primaryMaterialColor.computeLuminance() > 0.5
+          ? Colors.black
+          : Colors.white,
       secondary: secondaryMaterialColor,
-      onSecondary: secondaryMaterialColor.computeLuminance() > 0.5 ? Colors.black : Colors.white,
+      onSecondary: secondaryMaterialColor.computeLuminance() > 0.5
+          ? Colors.black
+          : Colors.white,
       error: AppColors.errorColor,
       onError: Colors.white,
       surface: Colors.white,
@@ -65,7 +71,9 @@ class ThemeHelper {
   /// Returns the app bar theme data with primary color and secondary icon color
   AppBarTheme get appBarTheme {
     return AppBarTheme(
-      foregroundColor: primaryMaterialColor.computeLuminance() > 0.5 ? Colors.black : Colors.white,
+      foregroundColor: primaryMaterialColor.computeLuminance() > 0.5
+          ? Colors.black
+          : Colors.white,
       backgroundColor: primaryMaterialColor,
       elevation: 0,
       iconTheme: IconThemeData(color: secondaryMaterialColor),
@@ -88,7 +96,9 @@ class ThemeHelper {
     return BottomNavigationBarThemeData(
       backgroundColor: primaryMaterialColor,
       selectedItemColor: secondaryMaterialColor,
-      unselectedItemColor: primaryMaterialColor.computeLuminance() > 0.5 ? Colors.black : Colors.white,
+      unselectedItemColor: primaryMaterialColor.computeLuminance() > 0.5
+          ? Colors.black
+          : Colors.white,
     );
   }
 

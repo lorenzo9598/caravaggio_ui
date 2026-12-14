@@ -90,12 +90,17 @@ class CBottomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final mutedForeground = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.65) ?? Colors.grey;
+    final mutedForeground =
+        theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.65) ??
+            Colors.grey;
     final barBorderRadius = BorderRadius.all(radius);
 
-    final Color backgroundColor = this.backgroundColor ?? CColors.primaryColor.withValues(alpha: 0.08);
-    final Color borderColor = this.borderColor ?? CColors.primaryColor.withValues(alpha: 0.14);
-    final Color shadowColor = this.shadowColor ?? CColors.primaryColor.withValues(alpha: 0.12);
+    final Color backgroundColor =
+        this.backgroundColor ?? CColors.primaryColor.withValues(alpha: 0.08);
+    final Color borderColor =
+        this.borderColor ?? CColors.primaryColor.withValues(alpha: 0.14);
+    final Color shadowColor =
+        this.shadowColor ?? CColors.primaryColor.withValues(alpha: 0.12);
 
     return Material(
       type: MaterialType.transparency,

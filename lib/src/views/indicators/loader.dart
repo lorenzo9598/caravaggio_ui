@@ -106,10 +106,12 @@ class _BouncingDotsLoaderInner extends StatefulWidget {
   final int numberOfDots;
 
   @override
-  State<_BouncingDotsLoaderInner> createState() => _BouncingDotsLoaderInnerState();
+  State<_BouncingDotsLoaderInner> createState() =>
+      _BouncingDotsLoaderInnerState();
 }
 
-class _BouncingDotsLoaderInnerState extends State<_BouncingDotsLoaderInner> with SingleTickerProviderStateMixin {
+class _BouncingDotsLoaderInnerState extends State<_BouncingDotsLoaderInner>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final List<Animation<double>> _animations;
 
@@ -193,7 +195,8 @@ class _OrbitDotsLoaderInner extends StatefulWidget {
   State<_OrbitDotsLoaderInner> createState() => _OrbitDotsLoaderInnerState();
 }
 
-class _OrbitDotsLoaderInnerState extends State<_OrbitDotsLoaderInner> with SingleTickerProviderStateMixin {
+class _OrbitDotsLoaderInnerState extends State<_OrbitDotsLoaderInner>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
   static const double _radius = 14.0;
@@ -236,7 +239,8 @@ class _OrbitDotsLoaderInnerState extends State<_OrbitDotsLoaderInner> with Singl
           return Stack(
             alignment: Alignment.center,
             children: List.generate(widget.numberOfDots, (index) {
-              final offsetAngle = angle + (index * 2 * math.pi / widget.numberOfDots);
+              final offsetAngle =
+                  angle + (index * 2 * math.pi / widget.numberOfDots);
               final dx = _radius * math.cos(offsetAngle);
               final dy = _radius * math.sin(offsetAngle);
               return Transform.translate(
@@ -261,10 +265,12 @@ class _PulsingDotsLoaderInner extends StatefulWidget {
   final int numberOfDots;
 
   @override
-  State<_PulsingDotsLoaderInner> createState() => _PulsingDotsLoaderInnerState();
+  State<_PulsingDotsLoaderInner> createState() =>
+      _PulsingDotsLoaderInnerState();
 }
 
-class _PulsingDotsLoaderInnerState extends State<_PulsingDotsLoaderInner> with SingleTickerProviderStateMixin {
+class _PulsingDotsLoaderInnerState extends State<_PulsingDotsLoaderInner>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final List<Animation<double>> _scaleAnimations;
   late final List<Animation<double>> _opacityAnimations;

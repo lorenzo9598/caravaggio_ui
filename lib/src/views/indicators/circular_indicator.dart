@@ -292,7 +292,13 @@ class CLabelIndicator extends StatelessWidget {
         RichText(
           text: TextSpan(
             style: TextStyle(color: Colors.black, fontSize: fontSize),
-            children: [TextSpan(text: '$label: '), TextSpan(text: '${value.round()}', style: const TextStyle(fontWeight: FontWeight.bold))],
+            children: [
+              TextSpan(text: '$label: '),
+              TextSpan(
+                text: '${value.round()}',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ],
           ),
         ),
       ],

@@ -21,7 +21,8 @@ class CDropdownController<T> {
   final BehaviorSubject<T?> _controller;
 
   /// Constructs a [CDropdownController] with an optional initial value.
-  CDropdownController({T? initialValue}) : _controller = BehaviorSubject<T?>.seeded(initialValue);
+  CDropdownController({T? initialValue})
+      : _controller = BehaviorSubject<T?>.seeded(initialValue);
 
   /// Retrieves the current value of the dropdown.
   T? get value => _controller.value;
@@ -344,16 +345,32 @@ class _CDropdownState<T> extends State<CDropdown<T>> {
         hintText: widget.decoration.hintText,
         hintStyle: TextStyle(
           fontStyle: FontStyle.italic,
-          color: widget.disabled ? Colors.grey[350] ?? Colors.grey : CColors.primaryColorLight,
+          color: widget.disabled
+              ? Colors.grey[350] ?? Colors.grey
+              : CColors.primaryColorLight,
         ),
         labelText: widget.decoration.inlineLabelText,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.all(widget.decoration.radius),
-          borderSide: widget.style.bordered ? BorderSide(color: widget.disabled ? Colors.grey[350] ?? Colors.grey : _borderColor, width: 1) : BorderSide.none,
+          borderSide: widget.style.bordered
+              ? BorderSide(
+                  color: widget.disabled
+                      ? Colors.grey[350] ?? Colors.grey
+                      : _borderColor,
+                  width: 1,
+                )
+              : BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(widget.decoration.radius),
-          borderSide: widget.style.bordered ? BorderSide(color: widget.disabled ? Colors.grey[350] ?? Colors.grey : _borderColor, width: 1) : BorderSide.none,
+          borderSide: widget.style.bordered
+              ? BorderSide(
+                  color: widget.disabled
+                      ? Colors.grey[350] ?? Colors.grey
+                      : _borderColor,
+                  width: 1,
+                )
+              : BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(widget.decoration.radius),
@@ -366,15 +383,19 @@ class _CDropdownState<T> extends State<CDropdown<T>> {
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(widget.decoration.radius),
-          borderSide: BorderSide(color: Colors.red[900] ?? Colors.red, width: 2),
+          borderSide:
+              BorderSide(color: Colors.red[900] ?? Colors.red, width: 2),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(widget.decoration.radius),
-          borderSide: BorderSide(color: Colors.red[900] ?? Colors.red, width: 2),
+          borderSide:
+              BorderSide(color: Colors.red[900] ?? Colors.red, width: 2),
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(widget.decoration.radius),
-          borderSide: widget.style.bordered ? const BorderSide(color: Colors.grey, width: 2) : BorderSide.none,
+          borderSide: widget.style.bordered
+              ? const BorderSide(color: Colors.grey, width: 2)
+              : BorderSide.none,
         ),
         contentPadding: kCFieldContentPadding,
         filled: true,
@@ -391,7 +412,14 @@ class _CDropdownState<T> extends State<CDropdown<T>> {
   Widget build(BuildContext context) {
     final items = widget.items
         .map(
-          (e) => DropdownMenuItem<T>(value: e.value, child: Text(e.text, overflow: TextOverflow.ellipsis, style: widget.style.itemsTextStyle)),
+          (e) => DropdownMenuItem<T>(
+            value: e.value,
+            child: Text(
+              e.text,
+              overflow: TextOverflow.ellipsis,
+              style: widget.style.itemsTextStyle,
+            ),
+          ),
         )
         .toList();
 
@@ -403,7 +431,9 @@ class _CDropdownState<T> extends State<CDropdown<T>> {
         initialValue: selectedValue,
         validator: widget.validator,
         isExpanded: true,
-        hint: widget.decoration.hintText != null ? Text(widget.decoration.hintText!) : null,
+        hint: widget.decoration.hintText != null
+            ? Text(widget.decoration.hintText!)
+            : null,
         iconEnabledColor: CColors.primaryColor,
         icon: const Icon(Icons.keyboard_arrow_down_rounded),
         decoration: inputDecoration,

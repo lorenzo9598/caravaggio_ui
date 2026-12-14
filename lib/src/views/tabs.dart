@@ -36,7 +36,10 @@ class CTabs extends StatefulWidget {
     this.contentPadding = const EdgeInsets.all(16),
     this.contentHeight,
     this.enableSwipe = false,
-  })  : assert(tabs.length == children.length, 'tabs and children must have the same length'),
+  })  : assert(
+          tabs.length == children.length,
+          'tabs and children must have the same length',
+        ),
         assert(tabs.isNotEmpty, 'tabs must not be empty'),
         assert(
           controller == null || controller.length == tabs.length,
@@ -167,7 +170,9 @@ class _CTabsState extends State<CTabs> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  ScrollPhysics get _tabViewPhysics => widget.enableSwipe ? const PageScrollPhysics() : const NeverScrollableScrollPhysics();
+  ScrollPhysics get _tabViewPhysics => widget.enableSwipe
+      ? const PageScrollPhysics()
+      : const NeverScrollableScrollPhysics();
 
   List<Widget> get _paddedChildren => [
         for (final child in widget.children)
@@ -180,7 +185,9 @@ class _CTabsState extends State<CTabs> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final mutedForeground = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.65) ?? Colors.grey;
+    final mutedForeground =
+        theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.65) ??
+            Colors.grey;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -274,7 +281,8 @@ class _CRoundedTabBar extends StatelessWidget {
             dividerColor: Colors.transparent,
             splashBorderRadius: const BorderRadius.all(AppRadius.xl),
             indicatorSize: TabBarIndicatorSize.tab,
-            indicatorPadding: const EdgeInsets.symmetric(horizontal: _tabGap / 2),
+            indicatorPadding:
+                const EdgeInsets.symmetric(horizontal: _tabGap / 2),
             indicator: BoxDecoration(
               color: CColors.primaryColor,
               borderRadius: const BorderRadius.all(AppRadius.xl),

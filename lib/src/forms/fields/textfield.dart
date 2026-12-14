@@ -171,7 +171,11 @@ class CTextField extends StatelessWidget {
   }) {
     return CTextField._(
       key: key,
-      style: CFieldStyle.filled(backgroundColor: backgroundColor, foregroundColor: foregroundColor, gradient: gradient),
+      style: CFieldStyle.filled(
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+        gradient: gradient,
+      ),
       decoration: decoration,
       validator: validator,
       onChanged: onChanged,

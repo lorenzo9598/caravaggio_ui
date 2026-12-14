@@ -129,7 +129,8 @@ class CPopup extends StatelessWidget {
     this.style,
   });
 
-  static const BorderRadius _borderRadius = BorderRadius.all(AppRadius.defaultRadius);
+  static const BorderRadius _borderRadius =
+      BorderRadius.all(AppRadius.defaultRadius);
   static const EdgeInsets _bodyPadding = EdgeInsets.fromLTRB(16, 16, 16, 0);
   static const EdgeInsets _footerPadding = EdgeInsets.all(16);
 
@@ -170,7 +171,8 @@ class CPopup extends StatelessWidget {
             icon: icon,
             title: title,
             subtitle: subtitle,
-            borderRadius: const BorderRadius.vertical(top: AppRadius.defaultRadius),
+            borderRadius:
+                const BorderRadius.vertical(top: AppRadius.defaultRadius),
             backgroundColor: style?.headerColor,
             titleTextStyle: style?.titleTextStyle,
             subtitleTextStyle: style?.subtitleTextStyle,

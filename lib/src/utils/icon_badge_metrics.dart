@@ -7,5 +7,6 @@ abstract final class CIconBadgeMetrics {
   static const EdgeInsets padding = EdgeInsets.all(8);
   static const double borderWidth = 1;
 
-  static final BorderRadius borderRadius = BorderRadius.all(AppRadius.custom(10));
+  static final BorderRadius borderRadius =
+      BorderRadius.all(AppRadius.custom(10));
 }

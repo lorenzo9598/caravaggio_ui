@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-14
+
+### Changed
+- Removed unused `device_preview` dependency from the published package (it remains in the example app only).
+- Applied `dart format` and fixed `require_trailing_commas` lints for a clean pub.dev static analysis score.
+
 ## [1.2.2] - 2026-12-14
 
 ### Fixed

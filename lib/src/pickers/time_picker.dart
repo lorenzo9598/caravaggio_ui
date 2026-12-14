@@ -68,7 +68,8 @@ class _CTimePickerState extends State<CTimePicker> {
   final GlobalKey _twelveOClockKey = GlobalKey();
   final GlobalKey _selectedTimeKey = GlobalKey();
   bool _hasScrolledToInitial = false;
-  bool _showFullList = false; // Check if show the full list or only the quick choices
+  bool _showFullList =
+      false; // Check if show the full list or only the quick choices
 
   // Default quick choices
   static const List<TimeOfDay> _defaultQuickTimes = [
@@ -118,8 +119,13 @@ class _CTimePickerState extends State<CTimePicker> {
 
     // Calculate the approximate position based on the target time index
     final timeSlots = _generateTimeSlots();
-    final targetTime = _selectedTimes.isNotEmpty ? _selectedTimes.first : const TimeOfDay(hour: 12, minute: 0);
-    final targetIndex = timeSlots.indexWhere((time) => time.hour == targetTime.hour && time.minute == targetTime.minute);
+    final targetTime = _selectedTimes.isNotEmpty
+        ? _selectedTimes.first
+        : const TimeOfDay(hour: 12, minute: 0);
+    final targetIndex = timeSlots.indexWhere(
+      (time) =>
+          time.hour == targetTime.hour && time.minute == targetTime.minute,
+    );
 
     if (targetIndex == -1) return;
 
@@ -147,7 +153,8 @@ class _CTimePickerState extends State<CTimePicker> {
 
   /// Checks if a time is selected.
   bool _isTimeSelected(TimeOfDay time) {
-    return _selectedTimes.any((t) => t.hour == time.hour && t.minute == time.minute);
+    return _selectedTimes
+        .any((t) => t.hour == time.hour && t.minute == time.minute);
   }
 
   /// Handles the tap event on a time.
@@ -159,7 +166,9 @@ class _CTimePickerState extends State<CTimePicker> {
       } else {
         // Multiple mode: add or remove the time
         if (_isTimeSelected(time)) {
-          _selectedTimes = _selectedTimes.where((t) => !(t.hour == time.hour && t.minute == time.minute)).toList();
+          _selectedTimes = _selectedTimes
+              .where((t) => !(t.hour == time.hour && t.minute == time.minute))
+              .toList();
         } else {
           _selectedTimes.add(time);
         }
@@ -228,7 +237,9 @@ class _CTimePickerState extends State<CTimePicker> {
     // runSpacing: 8
     // Total per row: ~52px
     const double approximateRowHeight = 52.0;
-    final double? maxHeight = widget.maxLines != null ? widget.maxLines! * approximateRowHeight : null;
+    final double? maxHeight = widget.maxLines != null
+        ? widget.maxLines! * approximateRowHeight
+        : null;
 
     final scrollView = Padding(
       padding: const EdgeInsets.all(16.0),
@@ -241,12 +252,16 @@ class _CTimePickerState extends State<CTimePicker> {
             final isSelected = _isTimeSelected(time);
             final isTwelveOClock = time.hour == 12 && time.minute == 0;
             // Assign the key to the first selected time or to 12:00 if there are no selections
-            final isFirstSelected = _selectedTimes.isNotEmpty && time.hour == _selectedTimes.first.hour && time.minute == _selectedTimes.first.minute;
+            final isFirstSelected = _selectedTimes.isNotEmpty &&
+                time.hour == _selectedTimes.first.hour &&
+                time.minute == _selectedTimes.first.minute;
             final shouldHaveKey = isTwelveOClock || isFirstSelected;
             return GestureDetector(
               onTap: () => _onTimeTap(time),
               child: _TimeItem(
-                key: shouldHaveKey ? (isFirstSelected ? _selectedTimeKey : _twelveOClockKey) : null,
+                key: shouldHaveKey
+                    ? (isFirstSelected ? _selectedTimeKey : _twelveOClockKey)
+                    : null,
                 time: time,
                 isSelected: isSelected,
               ),
@@ -313,7 +328,8 @@ class _CTimePickerState extends State<CTimePicker> {
           ),
         ],
         // Selected times list (only in multiple mode)
-        if (widget.mode == CustomTimePickerMode.multiple && _selectedTimes.isNotEmpty) ...[
+        if (widget.mode == CustomTimePickerMode.multiple &&
+            _selectedTimes.isNotEmpty) ...[
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -337,7 +353,12 @@ class _CTimePickerState extends State<CTimePicker> {
                       label: CText.label(_formatTime(time)),
                       onDeleted: () {
                         setState(() {
-                          _selectedTimes = _selectedTimes.where((t) => !(t.hour == time.hour && t.minute == time.minute)).toList();
+                          _selectedTimes = _selectedTimes
+                              .where(
+                                (t) => !(t.hour == time.hour &&
+                                    t.minute == time.minute),
+                              )
+                              .toList();
                           widget.onChanged(List.from(_selectedTimes));
                         });
                       },
@@ -374,10 +395,13 @@ class _TimeItem extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? Theme.of(context).primaryColor : Colors.grey.shade100,
+        color:
+            isSelected ? Theme.of(context).primaryColor : Colors.grey.shade100,
         borderRadius: const BorderRadius.all(AppRadius.defaultRadius),
         border: Border.all(
-          color: isSelected ? Theme.of(context).primaryColor : Colors.grey.shade300,
+          color: isSelected
+              ? Theme.of(context).primaryColor
+              : Colors.grey.shade300,
           width: 1,
         ),
       ),

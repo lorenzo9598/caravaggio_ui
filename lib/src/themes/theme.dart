@@ -102,12 +102,18 @@ class CaravaggioUI {
       darkVariant: _configuredSecondaryColorDark,
     );
 
-    final MaterialColor onPrimaryMaterialColor = AppColors.onFrom(_configuredPrimaryColor);
-    final MaterialColor onSecondaryMaterialColor = AppColors.onFrom(_configuredSecondaryColor);
-    final MaterialColor onPrimaryLightMaterialColor = AppColors.onFrom(primaryMaterialColor[200] ?? primaryMaterialColor);
-    final MaterialColor onSecondaryLightMaterialColor = AppColors.onFrom(secondaryMaterialColor[200] ?? secondaryMaterialColor);
-    final MaterialColor onPrimaryDarkMaterialColor = AppColors.onFrom(primaryMaterialColor[800] ?? primaryMaterialColor);
-    final MaterialColor onSecondaryDarkMaterialColor = AppColors.onFrom(secondaryMaterialColor[800] ?? secondaryMaterialColor);
+    final MaterialColor onPrimaryMaterialColor =
+        AppColors.onFrom(_configuredPrimaryColor);
+    final MaterialColor onSecondaryMaterialColor =
+        AppColors.onFrom(_configuredSecondaryColor);
+    final MaterialColor onPrimaryLightMaterialColor =
+        AppColors.onFrom(primaryMaterialColor[200] ?? primaryMaterialColor);
+    final MaterialColor onSecondaryLightMaterialColor =
+        AppColors.onFrom(secondaryMaterialColor[200] ?? secondaryMaterialColor);
+    final MaterialColor onPrimaryDarkMaterialColor =
+        AppColors.onFrom(primaryMaterialColor[800] ?? primaryMaterialColor);
+    final MaterialColor onSecondaryDarkMaterialColor =
+        AppColors.onFrom(secondaryMaterialColor[800] ?? secondaryMaterialColor);
 
     _materialPrimaryColor = primaryMaterialColor;
     _materialSecondaryColor = secondaryMaterialColor;
@@ -137,7 +143,8 @@ class CaravaggioUI {
       appBarTheme: themeHelper.appBarTheme,
       bottomNavigationBarTheme: themeHelper.bottomNavigationBarTheme,
       progressIndicatorTheme: themeHelper.progressIndicatorTheme,
-      scaffoldBackgroundColor: _configuredScaffoldBackgroundColor ? primaryMaterialColor[50] : null,
+      scaffoldBackgroundColor:
+          _configuredScaffoldBackgroundColor ? primaryMaterialColor[50] : null,
       colorScheme: themeHelper.colorScheme,
       iconTheme: themeHelper.iconTheme,
     );
@@ -148,63 +155,97 @@ class CaravaggioUI {
   }
 
   /// Returns the initialized theme data.
-  @Deprecated('CaravaggioUI.instance.themeData is deprecated. Use CUI.themeData instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.themeData is deprecated. Use CUI.themeData instead.',
+  )
   ThemeData get themeData => _themeData;
 
   /// Returns the primary color.
-  @Deprecated('CaravaggioUI.instance.primary is deprecated. Use CColors.primary instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.primary is deprecated. Use CColors.primary instead.',
+  )
   MaterialColor get primary => _materialPrimaryColor;
 
   /// Returns the secondary color.
-  @Deprecated('CaravaggioUI.instance.secondary is deprecated. Use CColors.secondary instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.secondary is deprecated. Use CColors.secondary instead.',
+  )
   MaterialColor get secondary => _materialSecondaryColor;
 
   /// Returns the primary color.
-  @Deprecated('CaravaggioUI.instance.primaryColor is deprecated. Use CColors.primaryColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.primaryColor is deprecated. Use CColors.primaryColor instead.',
+  )
   Color get primaryColor => _materialPrimaryColor;
 
   /// Returns the light variant of primary color.
-  @Deprecated('CaravaggioUI.instance.primaryColorLight is deprecated. Use CColors.primaryColorLight instead.')
-  Color get primaryColorLight => _materialPrimaryColor[200] ?? _materialPrimaryColor;
+  @Deprecated(
+    'CaravaggioUI.instance.primaryColorLight is deprecated. Use CColors.primaryColorLight instead.',
+  )
+  Color get primaryColorLight =>
+      _materialPrimaryColor[200] ?? _materialPrimaryColor;
 
   /// Returns the dark variant of primary color.
-  @Deprecated('CaravaggioUI.instance.primaryColorDark is deprecated. Use CColors.primaryColorDark instead.')
-  Color get primaryColorDark => _materialPrimaryColor[800] ?? _materialPrimaryColor;
+  @Deprecated(
+    'CaravaggioUI.instance.primaryColorDark is deprecated. Use CColors.primaryColorDark instead.',
+  )
+  Color get primaryColorDark =>
+      _materialPrimaryColor[800] ?? _materialPrimaryColor;
 
   /// Returns the secondary color.
-  @Deprecated('CaravaggioUI.instance.secondaryColor is deprecated. Use CColors.secondaryColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.secondaryColor is deprecated. Use CColors.secondaryColor instead.',
+  )
   Color get secondaryColor => _materialSecondaryColor;
 
   /// Returns the light variant of secondary color.
-  @Deprecated('CaravaggioUI.instance.secondaryColorLight is deprecated. Use CColors.secondaryColorLight instead.')
-  Color get secondaryColorLight => _materialSecondaryColor[200] ?? _materialSecondaryColor;
+  @Deprecated(
+    'CaravaggioUI.instance.secondaryColorLight is deprecated. Use CColors.secondaryColorLight instead.',
+  )
+  Color get secondaryColorLight =>
+      _materialSecondaryColor[200] ?? _materialSecondaryColor;
 
   /// Returns the dark variant of secondary color.
-  @Deprecated('CaravaggioUI.instance.secondaryColorDark is deprecated. Use CColors.secondaryColorDark instead.')
-  Color get secondaryColorDark => _materialSecondaryColor[800] ?? _materialSecondaryColor;
+  @Deprecated(
+    'CaravaggioUI.instance.secondaryColorDark is deprecated. Use CColors.secondaryColorDark instead.',
+  )
+  Color get secondaryColorDark =>
+      _materialSecondaryColor[800] ?? _materialSecondaryColor;
 
   /// Returns the onPrimary color.
-  @Deprecated('CaravaggioUI.instance.onPrimaryColor is deprecated. Use CColors.onPrimaryColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.onPrimaryColor is deprecated. Use CColors.onPrimaryColor instead.',
+  )
   Color get onPrimaryColor => _onPrimaryMaterialColor;
 
   /// Returns the onSecondary color.
-  @Deprecated('CaravaggioUI.instance.onSecondaryColor is deprecated. Use CColors.onSecondaryColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.onSecondaryColor is deprecated. Use CColors.onSecondaryColor instead.',
+  )
   Color get onSecondaryColor => _onSecondaryMaterialColor;
 
   /// Returns the onPrimary light variant color.
-  @Deprecated('CaravaggioUI.instance.onPrimaryLightColor is deprecated. Use CColors.onPrimaryLightColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.onPrimaryLightColor is deprecated. Use CColors.onPrimaryLightColor instead.',
+  )
   Color get onPrimaryLightColor => _onPrimaryLightMaterialColor;
 
   /// Returns the onSecondary light variant color.
-  @Deprecated('CaravaggioUI.instance.onSecondaryLightColor is deprecated. Use CColors.onSecondaryLightColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.onSecondaryLightColor is deprecated. Use CColors.onSecondaryLightColor instead.',
+  )
   Color get onSecondaryLightColor => _onSecondaryLightMaterialColor;
 
   /// Returns the onPrimary dark variant color.
-  @Deprecated('CaravaggioUI.instance.onPrimaryDarkColor is deprecated. Use CColors.onPrimaryDarkColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.onPrimaryDarkColor is deprecated. Use CColors.onPrimaryDarkColor instead.',
+  )
   Color get onPrimaryDarkColor => _onPrimaryDarkMaterialColor;
 
   /// Returns the onSecondary dark variant color.
-  @Deprecated('CaravaggioUI.instance.onSecondaryDarkColor is deprecated. Use CColors.onSecondaryDarkColor instead.')
+  @Deprecated(
+    'CaravaggioUI.instance.onSecondaryDarkColor is deprecated. Use CColors.onSecondaryDarkColor instead.',
+  )
   Color get onSecondaryDarkColor => _onSecondaryDarkMaterialColor;
 }
 
@@ -266,11 +307,13 @@ class CColors {
 
   /// Returns the light variant of secondary color.
   // ignore: deprecated_member_use_from_same_package
-  static Color get secondaryColorLight => CaravaggioUI.instance.secondaryColorLight;
+  static Color get secondaryColorLight =>
+      CaravaggioUI.instance.secondaryColorLight;
 
   /// Returns the dark variant of secondary color.
   // ignore: deprecated_member_use_from_same_package
-  static Color get secondaryColorDark => CaravaggioUI.instance.secondaryColorDark;
+  static Color get secondaryColorDark =>
+      CaravaggioUI.instance.secondaryColorDark;
 
   /// Returns the onPrimary color.
   // ignore: deprecated_member_use_from_same_package
@@ -282,19 +325,23 @@ class CColors {
 
   /// Returns the onPrimary light variant color.
   // ignore: deprecated_member_use_from_same_package
-  static Color get onPrimaryLightColor => CaravaggioUI.instance.onPrimaryLightColor;
+  static Color get onPrimaryLightColor =>
+      CaravaggioUI.instance.onPrimaryLightColor;
 
   /// Returns the onSecondary light variant color.
   // ignore: deprecated_member_use_from_same_package
-  static Color get onSecondaryLightColor => CaravaggioUI.instance.onSecondaryLightColor;
+  static Color get onSecondaryLightColor =>
+      CaravaggioUI.instance.onSecondaryLightColor;
 
   /// Returns the onPrimary dark variant color.
   // ignore: deprecated_member_use_from_same_package
-  static Color get onPrimaryDarkColor => CaravaggioUI.instance.onPrimaryDarkColor;
+  static Color get onPrimaryDarkColor =>
+      CaravaggioUI.instance.onPrimaryDarkColor;
 
   /// Returns the onSecondary dark variant color.
   // ignore: deprecated_member_use_from_same_package
-  static Color get onSecondaryDarkColor => CaravaggioUI.instance.onSecondaryDarkColor;
+  static Color get onSecondaryDarkColor =>
+      CaravaggioUI.instance.onSecondaryDarkColor;
 }
 
 /// Rebuilds when [CaravaggioUI.updateColors] changes the palette.

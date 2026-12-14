@@ -311,36 +311,52 @@ class CText extends StatelessWidget {
   }
 
   /// Applies primary light color to the current text style.
-  CText get primaryLight => _withOverride(TextStyle(color: CColors.primaryColorLight));
+  CText get primaryLight =>
+      _withOverride(TextStyle(color: CColors.primaryColorLight));
 
   /// Applies primary color to the current text style.
   // CText get primary => copyWith(style: style?.copyWith(color: CColors.primaryColor) ?? TextStyle(color: CColors.primaryColor));
   CText get primary => _withOverride(TextStyle(color: CColors.primary));
 
   /// Applies primary dark color to the current text style.
-  CText get primaryDark => copyWith(style: style?.copyWith(color: CColors.primaryColorDark) ?? TextStyle(color: CColors.primaryColorDark));
+  CText get primaryDark => copyWith(
+        style: style?.copyWith(color: CColors.primaryColorDark) ??
+            TextStyle(color: CColors.primaryColorDark),
+      );
 
   /// Applies secondary color to the current text style.
   // CText get secondary => copyWith(style: style?.copyWith(color: CColors.secondaryColor) ?? TextStyle(color: CColors.secondaryColor));
-  CText get secondary => _withOverride(TextStyle(color: CColors.secondaryColor));
+  CText get secondary =>
+      _withOverride(TextStyle(color: CColors.secondaryColor));
 
   /// Applies secondary light color to the current text style.
-  CText get secondaryLight => copyWith(style: style?.copyWith(color: CColors.secondaryColorLight) ?? TextStyle(color: CColors.secondaryColorLight));
+  CText get secondaryLight => copyWith(
+        style: style?.copyWith(color: CColors.secondaryColorLight) ??
+            TextStyle(color: CColors.secondaryColorLight),
+      );
 
   /// Applies secondary dark color to the current text style.
-  CText get secondaryDark => copyWith(style: style?.copyWith(color: CColors.secondaryColorDark) ?? TextStyle(color: CColors.secondaryColorDark));
+  CText get secondaryDark => copyWith(
+        style: style?.copyWith(color: CColors.secondaryColorDark) ??
+            TextStyle(color: CColors.secondaryColorDark),
+      );
 
   /// Applies white color to the current text style.
-  CText get white => copyWith(style: style?.copyWith(color: Colors.white) ?? const TextStyle(color: Colors.white));
+  CText get white => copyWith(
+        style: style?.copyWith(color: Colors.white) ??
+            const TextStyle(color: Colors.white),
+      );
 
   /// Applies italic font style to the current text style.
-  CText get italic => _withOverride(const TextStyle(fontStyle: FontStyle.italic));
+  CText get italic =>
+      _withOverride(const TextStyle(fontStyle: FontStyle.italic));
 
   /// Applies bold font weight to the current text style.
   CText get bold => _withOverride(const TextStyle(fontWeight: FontWeight.bold));
 
   /// Applies underline decoration to the current text style.
-  CText get underline => _withOverride(const TextStyle(decoration: TextDecoration.underline));
+  CText get underline =>
+      _withOverride(const TextStyle(decoration: TextDecoration.underline));
 
   // Quick setters (chaining)
 
@@ -453,7 +469,8 @@ class CText extends StatelessWidget {
     return result;
   }
 
-  bool get _hasExplicitColor => style?.color != null || _overrides.any((o) => o.color != null);
+  bool get _hasExplicitColor =>
+      style?.color != null || _overrides.any((o) => o.color != null);
 
   @override
   Widget build(BuildContext context) {

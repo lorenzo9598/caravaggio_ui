@@ -77,7 +77,8 @@ class CRadioController<T> {
   final BehaviorSubject<T?> _controller;
 
   /// Constructs a [CRadioController] with an optional initial value.
-  CRadioController({T? initialValue}) : _controller = BehaviorSubject<T?>.seeded(initialValue);
+  CRadioController({T? initialValue})
+      : _controller = BehaviorSubject<T?>.seeded(initialValue);
 
   /// Retrieves the current value of the radio.
   T? get value => _controller.value;
@@ -185,9 +186,7 @@ class _CRadioGroupState<T> extends State<CRadioGroup<T>> {
   }
 
   List<_CRadioButton<T>> _buildRadioButtons() {
-    return widget.values
-        .map((item) => _CRadioButton<T>(item: item))
-        .toList();
+    return widget.values.map((item) => _CRadioButton<T>(item: item)).toList();
   }
 }
 

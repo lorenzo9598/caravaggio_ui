@@ -102,7 +102,9 @@ class CToastState extends State<CToast> {
     if (overlay == null) return;
 
     late OverlayEntry entry;
-    final slideFrom = position == CToastPosition.top ? const Offset(0, -1) : const Offset(0, 1);
+    final slideFrom = position == CToastPosition.top
+        ? const Offset(0, -1)
+        : const Offset(0, 1);
 
     entry = OverlayEntry(
       builder: (overlayContext) => _CToastOverlay(
@@ -172,7 +174,8 @@ class _CToastMessage extends StatelessWidget {
     this.onDismiss,
   });
 
-  static const BorderRadius _borderRadius = BorderRadius.all(AppRadius.defaultRadius);
+  static const BorderRadius _borderRadius =
+      BorderRadius.all(AppRadius.defaultRadius);
   static const EdgeInsets _padding = EdgeInsets.all(12);
   static const double _accentWidth = 4;
   static const double _iconGap = 12;
@@ -301,7 +304,8 @@ class _CToastOverlay extends StatefulWidget {
   State<_CToastOverlay> createState() => _CToastOverlayState();
 }
 
-class _CToastOverlayState extends State<_CToastOverlay> with SingleTickerProviderStateMixin {
+class _CToastOverlayState extends State<_CToastOverlay>
+    with SingleTickerProviderStateMixin {
   static const Duration _animationDuration = Duration(milliseconds: 280);
   static const EdgeInsets _margin = EdgeInsets.symmetric(horizontal: 16);
 
@@ -322,7 +326,8 @@ class _CToastOverlayState extends State<_CToastOverlay> with SingleTickerProvide
       begin: widget.slideFrom,
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
-    _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+    _fadeAnimation =
+        CurvedAnimation(parent: _controller, curve: Curves.easeOut);
     _controller.forward();
     widget.onReady(_animateOut);
   }
@@ -359,7 +364,9 @@ class _CToastOverlayState extends State<_CToastOverlay> with SingleTickerProvide
     final velocity = details.primaryVelocity ?? 0;
     final isTop = widget.position == CToastPosition.top;
     const threshold = 48.0;
-    final shouldDismiss = _dragOffset.abs() > threshold || (isTop && velocity < -400) || (!isTop && velocity > 400);
+    final shouldDismiss = _dragOffset.abs() > threshold ||
+        (isTop && velocity < -400) ||
+        (!isTop && velocity > 400);
 
     if (shouldDismiss) {
       _animateOut();
@@ -372,7 +379,9 @@ class _CToastOverlayState extends State<_CToastOverlay> with SingleTickerProvide
   Widget build(BuildContext context) {
     final top = widget.position == CToastPosition.top;
     final alignment = top ? Alignment.topCenter : Alignment.bottomCenter;
-    final padding = top ? EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 8) : EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 8);
+    final padding = top
+        ? EdgeInsets.only(top: MediaQuery.paddingOf(context).top + 8)
+        : EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 8);
 
     return Positioned.fill(
       child: IgnorePointer(

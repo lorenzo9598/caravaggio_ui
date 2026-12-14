@@ -1,6 +1,6 @@
 name: caravaggio_ui
 description: "A comprehensive UI package designed to streamline your Flutter app development process."
-version: 1.2.2
+version: 1.2.3
 homepage: "https://caravaggioui.com"
 repository: "https://github.com/lorenzo9598/caravaggio_ui"
 issue_tracker: "https://github.com/lorenzo9598/caravaggio_ui/issues"
@@ -11,7 +11,6 @@ environment:
 
 dependencies:
   caravaggio_calendar_picker: ^1.0.0
-  device_preview: ^1.3.1
   flutter:
     sdk: flutter
   intl: ^0.20.2

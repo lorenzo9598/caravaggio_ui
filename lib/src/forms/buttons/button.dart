@@ -101,11 +101,13 @@ class CButtonDecoration {
           "You can't use filledColor and gradient at the same time",
         ),
         assert(
-          gradient == null || (animationCurve == null && animationDuration == null),
+          gradient == null ||
+              (animationCurve == null && animationDuration == null),
           "You can't use gradient together with animationCurve or animationDuration",
         ),
         assert(
-          (animationCurve == null && animationDuration == null) || gradient == null,
+          (animationCurve == null && animationDuration == null) ||
+              gradient == null,
           "You can't use animationCurve or animationDuration together with gradient",
         );
 
@@ -409,22 +411,28 @@ class CButton extends StatelessWidget {
   }
 
   // Returns a copy of the button with extra small size decoration
-  CButton get xSmall => _copyWith(decoration: decoration.copyWith(size: CButtonSize.xSmall));
+  CButton get xSmall =>
+      _copyWith(decoration: decoration.copyWith(size: CButtonSize.xSmall));
 
   // Returns a copy of the button with small size decoration
-  CButton get small => _copyWith(decoration: decoration.copyWith(size: CButtonSize.small));
+  CButton get small =>
+      _copyWith(decoration: decoration.copyWith(size: CButtonSize.small));
 
   // Returns a copy of the button with medium size decoration
-  CButton get medium => _copyWith(decoration: decoration.copyWith(size: CButtonSize.medium));
+  CButton get medium =>
+      _copyWith(decoration: decoration.copyWith(size: CButtonSize.medium));
 
   // Returns a copy of the button with large size decoration
-  CButton get large => _copyWith(decoration: decoration.copyWith(size: CButtonSize.large));
+  CButton get large =>
+      _copyWith(decoration: decoration.copyWith(size: CButtonSize.large));
 
   // Returns a copy of the button with extra large size decoration
-  CButton get xLarge => _copyWith(decoration: decoration.copyWith(size: CButtonSize.xlarge));
+  CButton get xLarge =>
+      _copyWith(decoration: decoration.copyWith(size: CButtonSize.xlarge));
 
   // Returns a copy of the button with extra extra large size decoration
-  CButton get xxLarge => _copyWith(decoration: decoration.copyWith(size: CButtonSize.xxLarge));
+  CButton get xxLarge =>
+      _copyWith(decoration: decoration.copyWith(size: CButtonSize.xxLarge));
 
   @override
   Widget build(BuildContext context) {
@@ -433,17 +441,25 @@ class CButton extends StatelessWidget {
     }
 
     // Default text color from button background brightness (contrast color); child can override.
-    final fillColor = decoration.filledColor ?? (decoration.gradient == null ? CColors.primaryColor : null);
+    final fillColor = decoration.filledColor ??
+        (decoration.gradient == null ? CColors.primaryColor : null);
     final luminance = fillColor != null && fillColor != Colors.transparent
         ? fillColor.computeLuminance()
-        : (decoration.gradient != null ? decoration.gradient!.colors.map((c) => c.computeLuminance()).reduce((a, b) => a + b) / decoration.gradient!.colors.length : Colors.white.computeLuminance());
-    final defaultTextColor = decoration.foregroundColor ?? (luminance > 0.5 ? CColors.primary : Colors.white);
+        : (decoration.gradient != null
+            ? decoration.gradient!.colors
+                    .map((c) => c.computeLuminance())
+                    .reduce((a, b) => a + b) /
+                decoration.gradient!.colors.length
+            : Colors.white.computeLuminance());
+    final defaultTextColor = decoration.foregroundColor ??
+        (luminance > 0.5 ? CColors.primary : Colors.white);
 
     final hasGradient = decoration.gradient != null;
 
     // Effective animation configuration (fallback to defaults when null).
     final animationCurve = decoration.animationCurve ?? Curves.easeInOut;
-    final animationDuration = decoration.animationDuration ?? const Duration(milliseconds: 250);
+    final animationDuration =
+        decoration.animationDuration ?? const Duration(milliseconds: 250);
 
     final content = _buildIconLabelContent(defaultTextColor);
 
@@ -475,12 +491,15 @@ class CButton extends StatelessWidget {
             ),
           )
         : TweenAnimationBuilder<Color?>(
-            tween: ColorTween(end: decoration.filledColor ?? CColors.primaryColor),
+            tween:
+                ColorTween(end: decoration.filledColor ?? CColors.primaryColor),
             duration: animationDuration,
             curve: animationCurve,
             builder: (context, filledColor, _) {
               return TweenAnimationBuilder<Color?>(
-                tween: ColorTween(end: decoration.borderColor ?? CColors.primaryColor),
+                tween: ColorTween(
+                  end: decoration.borderColor ?? CColors.primaryColor,
+                ),
                 duration: animationDuration,
                 curve: animationCurve,
                 builder: (context, borderColor, _) {
@@ -502,7 +521,10 @@ class CButton extends StatelessWidget {
                       ),
                       side: decoration.borderColor != null
                           ? WidgetStateProperty.all(
-                              BorderSide(width: 2.0, color: borderColor ?? CColors.primaryColor),
+                              BorderSide(
+                                width: 2.0,
+                                color: borderColor ?? CColors.primaryColor,
+                              ),
                             )
                           : null,
                       minimumSize: WidgetStateProperty.all(
@@ -522,8 +544,10 @@ class CButton extends StatelessWidget {
     final enabled = onPressed != null;
     final borderColor = decoration.borderColor ?? CColors.primaryColor;
     final iconColor = decoration.foregroundColor ?? CColors.primaryColor;
-    final effectiveBorderColor = enabled ? borderColor : borderColor.withValues(alpha: 0.38);
-    final effectiveIconColor = enabled ? iconColor : iconColor.withValues(alpha: 0.38);
+    final effectiveBorderColor =
+        enabled ? borderColor : borderColor.withValues(alpha: 0.38);
+    final effectiveIconColor =
+        enabled ? iconColor : iconColor.withValues(alpha: 0.38);
 
     Widget button = Material(
       color: Colors.transparent,
@@ -579,9 +603,11 @@ class CButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (decoration.icon != null) decoration.icon!,
-              if (decoration.icon != null) SizedBox(width: decoration.iconPadding),
+              if (decoration.icon != null)
+                SizedBox(width: decoration.iconPadding),
               label,
-              if (decoration.suffixIcon != null) SizedBox(width: decoration.suffixIconPadding),
+              if (decoration.suffixIcon != null)
+                SizedBox(width: decoration.suffixIconPadding),
               if (decoration.suffixIcon != null) decoration.suffixIcon!,
             ],
           ),
@@ -594,9 +620,15 @@ class CButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                if (decoration.icon != null) decoration.icon! else const SizedBox.shrink(),
+                if (decoration.icon != null)
+                  decoration.icon!
+                else
+                  const SizedBox.shrink(),
                 label,
-                if (decoration.suffixIcon != null) decoration.suffixIcon! else const SizedBox.shrink(),
+                if (decoration.suffixIcon != null)
+                  decoration.suffixIcon!
+                else
+                  const SizedBox.shrink(),
               ],
             ),
           ),
@@ -656,7 +688,9 @@ class CButton extends StatelessWidget {
   }
 
   Color getContrastColorForGradient(List<Color> colors) {
-    final avgLuminance = colors.map((c) => c.computeLuminance()).reduce((a, b) => a + b) / colors.length;
+    final avgLuminance =
+        colors.map((c) => c.computeLuminance()).reduce((a, b) => a + b) /
+            colors.length;
     return avgLuminance > 0.5 ? Colors.black : Colors.white;
   }
 }

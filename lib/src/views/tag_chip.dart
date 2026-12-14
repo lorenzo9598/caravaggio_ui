@@ -20,7 +20,8 @@ class CTagChip extends StatelessWidget {
     this.variant = CTagChipVariant.normal,
   });
 
-  static const EdgeInsets padding = EdgeInsets.symmetric(horizontal: 10, vertical: 6);
+  static const EdgeInsets padding =
+      EdgeInsets.symmetric(horizontal: 10, vertical: 6);
 
   final String label;
   final CTagChipVariant variant;

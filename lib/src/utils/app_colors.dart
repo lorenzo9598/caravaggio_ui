@@ -84,16 +84,30 @@ class AppColors {
   }
 
   /// Calculates the tint value based on the given factor.
-  static int tintValue(double value, double factor) => max(0, min(((value * 255) + ((255 - (value * 255)) * factor)).round(), 255));
+  static int tintValue(double value, double factor) => max(
+        0,
+        min(((value * 255) + ((255 - (value * 255)) * factor)).round(), 255),
+      );
 
   /// Calculates the tint color based on the given factor.
-  static Color tintColor(Color color, double factor) => Color.fromRGBO(tintValue(color.r, factor), tintValue(color.g, factor), tintValue(color.b, factor), 1);
+  static Color tintColor(Color color, double factor) => Color.fromRGBO(
+        tintValue(color.r, factor),
+        tintValue(color.g, factor),
+        tintValue(color.b, factor),
+        1,
+      );
 
   /// Calculates the shade value based on the given factor.
-  static int shadeValue(double value, double factor) => max(0, min(((value * 255) - ((value * 255) * factor)).round(), 255));
+  static int shadeValue(double value, double factor) =>
+      max(0, min(((value * 255) - ((value * 255) * factor)).round(), 255));
 
   /// Calculates the shade color based on the given factor.
-  static Color shadeColor(Color color, double factor) => Color.fromRGBO(shadeValue(color.r, factor), shadeValue(color.g, factor), shadeValue(color.b, factor), 1);
+  static Color shadeColor(Color color, double factor) => Color.fromRGBO(
+        shadeValue(color.r, factor),
+        shadeValue(color.g, factor),
+        shadeValue(color.b, factor),
+        1,
+      );
 
   /// Error color used for error messages and indicators
   static const Color errorColor = Color(0xFFC91432);
@@ -116,14 +130,21 @@ class AppColors {
   /// Transparent color used for invisible elements
   static const Color transparent = Colors.transparent;
 
-  static Color _contrastColorSmall(Color color) => _getAccessibleContrastColor(color, color, 7.0);
+  static Color _contrastColorSmall(Color color) =>
+      _getAccessibleContrastColor(color, color, 7.0);
 
   // static Color _contrastColorLarge(Color color) => _getAccessibleContrastColor(color, color, 4.5);
 
-  static Color _getAccessibleContrastColor(Color baseColor, Color targetColor, double ratio) {
-    if (_isCloseToBlack(targetColor, ratio) && _isDarkerOrSame(baseColor, targetColor)) {
+  static Color _getAccessibleContrastColor(
+    Color baseColor,
+    Color targetColor,
+    double ratio,
+  ) {
+    if (_isCloseToBlack(targetColor, ratio) &&
+        _isDarkerOrSame(baseColor, targetColor)) {
       return _brightenToContrast(baseColor, targetColor, ratio);
-    } else if (_isCloseToWhite(targetColor, ratio) && _isDarkerOrSame(targetColor, baseColor)) {
+    } else if (_isCloseToWhite(targetColor, ratio) &&
+        _isDarkerOrSame(targetColor, baseColor)) {
       return _darkenToContrast(baseColor, targetColor, ratio);
     } else if (_isDarkerOrSame(targetColor, baseColor)) {
       return _brightenToContrast(baseColor, targetColor, ratio);
@@ -139,7 +160,9 @@ class AppColors {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
 
-  static double _linearize(double channel) => channel <= 0.03928 ? channel / 12.92 : pow((channel + 0.055) / 1.055, 2.4).toDouble();
+  static double _linearize(double channel) => channel <= 0.03928
+      ? channel / 12.92
+      : pow((channel + 0.055) / 1.055, 2.4).toDouble();
 
   static double _contrastRatio(Color c1, Color c2) {
     final l1 = _relativeLuminance(c1);
@@ -147,11 +170,18 @@ class AppColors {
     return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05);
   }
 
-  static bool _isDarkerOrSame(Color a, Color b) => _relativeLuminance(a) <= _relativeLuminance(b);
-  static bool _isCloseToBlack(Color color, double ratio) => _contrastRatio(color, const Color(0xFF000000)) < ratio + 1;
-  static bool _isCloseToWhite(Color color, double ratio) => _contrastRatio(color, const Color(0xFFFFFFFF)) < ratio + 1;
+  static bool _isDarkerOrSame(Color a, Color b) =>
+      _relativeLuminance(a) <= _relativeLuminance(b);
+  static bool _isCloseToBlack(Color color, double ratio) =>
+      _contrastRatio(color, const Color(0xFF000000)) < ratio + 1;
+  static bool _isCloseToWhite(Color color, double ratio) =>
+      _contrastRatio(color, const Color(0xFFFFFFFF)) < ratio + 1;
 
-  static Color _darkenToContrast(Color fromColor, Color targetColor, double ratio) {
+  static Color _darkenToContrast(
+    Color fromColor,
+    Color targetColor,
+    double ratio,
+  ) {
     final hsl = HSLColor.fromColor(fromColor);
     double l = hsl.lightness;
     while (l > 0) {
@@ -164,7 +194,11 @@ class AppColors {
     return const Color(0xFF000000);
   }
 
-  static Color _brightenToContrast(Color fromColor, Color targetColor, double ratio) {
+  static Color _brightenToContrast(
+    Color fromColor,
+    Color targetColor,
+    double ratio,
+  ) {
     final hsl = HSLColor.fromColor(fromColor);
     double l = hsl.lightness;
     while (l < 1) {

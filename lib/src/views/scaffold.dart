@@ -349,52 +349,55 @@ class CScaffoldState extends State<CScaffold> {
             ),
           ),
           ...widget.backgroundLayers,
-          Stack(
-            children: [
-              _wrapWithPrimaryScrollController(
-                widget.bodyBuilder != null
-                    ? Builder(
-                        builder: (context) => widget.bodyBuilder!(
-                          context,
-                          topPadding,
+          // Fill the viewport so gradient/layers aren't sized to body content only.
+          Positioned.fill(
+            child: Stack(
+              children: [
+                _wrapWithPrimaryScrollController(
+                  widget.bodyBuilder != null
+                      ? Builder(
+                          builder: (context) => widget.bodyBuilder!(
+                            context,
+                            topPadding,
+                          ),
+                        )
+                      : Padding(
+                          padding: EdgeInsets.only(top: topPadding),
+                          child: widget.body,
                         ),
-                      )
-                    : Padding(
-                        padding: EdgeInsets.only(top: topPadding),
-                        child: widget.body,
-                      ),
-              ),
-              if (_effectiveScrollController.hasClients && _effectiveScrollController.offset > 0)
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: _actionBarHeight * 1.5,
-                  child: IgnorePointer(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            scrollOverlayColor.withValues(alpha: _scrollProgress),
-                            scrollOverlayColor.withValues(alpha: 0.0),
-                          ],
+                ),
+                if (_effectiveScrollController.hasClients && _effectiveScrollController.offset > 0)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: _actionBarHeight * 1.5,
+                    child: IgnorePointer(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              scrollOverlayColor.withValues(alpha: _scrollProgress),
+                              scrollOverlayColor.withValues(alpha: 0.0),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
+                SafeArea(
+                  bottom: false,
+                  child: Container(
+                    height: 48,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    width: double.infinity,
+                    child: _buildAppBarContent(context),
+                  ),
                 ),
-              SafeArea(
-                bottom: false,
-                child: Container(
-                  height: 48,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  width: double.infinity,
-                  child: _buildAppBarContent(context),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
           if (widget.bottomBar != null)
             Positioned(

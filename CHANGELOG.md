@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-14
+
+### Fixed
+- **CScaffold**: background gradient and `backgroundLayers` fill the viewport even when body content is shorter than the screen (body stack wrapped in `Positioned.fill`).
+
 ## [1.2.1] - 2026-12-14
 
 ### Changed

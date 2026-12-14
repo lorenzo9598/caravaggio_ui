@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-14
+
+### Changed
+- **CBottomNavigationBar**: optional `backgroundColor`, `borderColor`, and `shadowColor` (primary-tinted defaults unchanged when omitted). Default capsule and selected-chip radii use [AppRadius.m].
+
 ## [1.2.0] - 2026-12-04
 
 ### Added

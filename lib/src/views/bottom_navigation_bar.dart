@@ -5,10 +5,10 @@ import 'package:caravaggio_ui/src/utils/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 /// Default capsule radius for [CBottomNavigationBar].
-const Radius defaultBottomBarRadius = AppRadius.xxl;
+const Radius defaultBottomBarRadius = AppRadius.m;
 
 /// Default selected-destination chip radius for [CBottomNavigationBar].
-const Radius defaultBottomBarItemRadius = AppRadius.l;
+const Radius defaultBottomBarItemRadius = AppRadius.m;
 
 /// One destination in a [CBottomNavigationBar].
 class CBottomNavigationBarItem {
@@ -49,6 +49,9 @@ class CBottomNavigationBar extends StatelessWidget {
     required this.onTap,
     this.radius = defaultBottomBarRadius,
     this.itemRadius = defaultBottomBarItemRadius,
+    this.backgroundColor,
+    this.borderColor,
+    this.shadowColor,
   })  : assert(
           items.length >= 2 && items.length <= 5,
           'CBottomNavigationBar accepts 2 to 5 items',
@@ -68,19 +71,31 @@ class CBottomNavigationBar extends StatelessWidget {
   final ValueChanged<int> onTap;
 
   /// Corner radius of the floating capsule. Default: [defaultBottomBarRadius]
-  /// ([AppRadius.xxl]).
+  /// ([AppRadius.m]).
   final Radius radius;
 
   /// Corner radius of the selected destination chip. Default:
-  /// [defaultBottomBarItemRadius] ([AppRadius.l]).
+  /// [defaultBottomBarItemRadius] ([AppRadius.m]).
   final Radius itemRadius;
+
+  /// Background color of the bottom navigation bar. Default: [CColors.primaryColor.withValues(alpha: 0.08)]
+  final Color? backgroundColor;
+
+  /// Border color of the bottom navigation bar. Default: [CColors.primaryColor.withValues(alpha: 0.14)]
+  final Color? borderColor;
+
+  /// Shadow color of the bottom navigation bar. Default: [CColors.primaryColor.withValues(alpha: 0.12)]
+  final Color? shadowColor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final mutedForeground = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.65) ??
-        Colors.grey;
+    final mutedForeground = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.65) ?? Colors.grey;
     final barBorderRadius = BorderRadius.all(radius);
+
+    final Color backgroundColor = this.backgroundColor ?? CColors.primaryColor.withValues(alpha: 0.08);
+    final Color borderColor = this.borderColor ?? CColors.primaryColor.withValues(alpha: 0.14);
+    final Color shadowColor = this.shadowColor ?? CColors.primaryColor.withValues(alpha: 0.12);
 
     return Material(
       type: MaterialType.transparency,
@@ -96,14 +111,14 @@ class CBottomNavigationBar extends StatelessWidget {
           ),
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: CColors.primaryColor.withValues(alpha: 0.08),
+              color: backgroundColor,
               borderRadius: barBorderRadius,
               border: Border.all(
-                color: CColors.primaryColor.withValues(alpha: 0.14),
+                color: borderColor,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: CColors.primaryColor.withValues(alpha: 0.12),
+                  color: shadowColor,
                   blurRadius: 18,
                   offset: const Offset(0, 8),
                 ),
@@ -157,8 +172,7 @@ class _CBottomNavigationBarDestination extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? selectedFg : unselectedFg;
-    final chipColor =
-        selected ? CColors.primaryColor : Colors.transparent;
+    final chipColor = selected ? CColors.primaryColor : Colors.transparent;
     final chipBorderRadius = BorderRadius.all(itemRadius);
 
     return Semantics(
@@ -202,8 +216,7 @@ class _CBottomNavigationBarDestination extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: color,
-                    fontWeight:
-                        selected ? FontWeight.w700 : FontWeight.w500,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   ),
                 ),
               ],

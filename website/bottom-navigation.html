@@ -26,7 +26,7 @@
       margin: 0;
       padding: 0.45rem;
       list-style: none;
-      border-radius: 999px;
+      border-radius: 15px;
       background: rgba(102, 45, 140, 0.08);
       border: 1px solid rgba(102, 45, 140, 0.14);
       box-shadow: 0 8px 18px rgba(102, 45, 140, 0.12);
@@ -41,7 +41,7 @@
       gap: 0.15rem;
       min-height: 56px;
       padding: 0.45rem 0.35rem;
-      border-radius: 22px;
+      border-radius: 15px;
       color: var(--text-muted);
       font-size: 0.75rem;
       font-weight: 500;
@@ -114,7 +114,9 @@
             <code>CBottomNavigationBar</code> is a floating pill for the app shell.
             Give it two to five destinations, pass it to <code>CScaffold.bottomBar</code>,
             and keep <code>currentIndex</code> in the parent. <code>onTap</code> only
-            reports the tapped index.
+            reports the tapped index. Optional <code>backgroundColor</code>,
+            <code>borderColor</code>, and <code>shadowColor</code> override the
+            primary-tinted defaults.
           </p>
         </div>
 

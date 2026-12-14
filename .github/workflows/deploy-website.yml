@@ -55,6 +55,18 @@ jobs:
           mkdir -p website/demo/app
           cp -r example/build/web/. website/demo/app/
 
+      - name: Sync homepage version badge from pubspec.yaml
+        run: |
+          version="$(sed -nE 's/^version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' pubspec.yaml | head -1)"
+          if [[ -z "$version" ]]; then
+            echo "::error::Could not parse version from pubspec.yaml"
+            exit 1
+          fi
+          # Keep local HTML readable; deploy always overwrites the hero badge version.
+          sed -i -E "s/(Flutter UI package · )v[0-9]+\.[0-9]+\.[0-9]+/\1v${version}/" website/index.html
+          echo "Homepage badge set to v${version}"
+          grep -n 'hero-badge' website/index.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
